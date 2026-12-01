@@ -1,0 +1,2 @@
+label,start,end,duration,peak,after_word,delay_s,seg_id,mid_sentence,text,start_sentence,end_sentence,reaction_after,devices,emotion,intensity,addressee,topic,invites_applause,note,n_runs,applause_vote,emotion_agreement,intensity_spread,device_votes,device_agreement,end_loudness_rel_db,peak_loudness_rel_db,end_pitch_rel_st,pitch_fall_st,pace_wps_last5s,pause_after_s
+applause,208.375,216.125,7.75,0.795,you.,1.159,34,False,Thank you.,206.916,207.216,applause,NONE,NEUTRAL,0,NONE,GREETING_CLOSING,False,closing,5,0.2,1.0,0,NONE:5/5,1.0,-19.86,9.576,1.253,1.582,33.333,8.764

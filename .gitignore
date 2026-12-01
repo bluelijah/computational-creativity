@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Raw media stays local (large, and not ours to redistribute)
+data/**/*.wav
+data/**/*.mp3
+data/**/*.m4a
+data/**/*.mp4
+data/**/*.webm
+
+
+# Local secrets
+.env
+
+# Generated images (rebuild with draw.py / compare.py)
+output/**/*.png
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.synctex.gz

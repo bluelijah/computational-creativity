@@ -1,0 +1,975 @@
+{
+  "source": "gemini-2.5-flash via Gemini API, consensus of 4 independent runs (blind: transcript only)",
+  "prompt": "prompts/rhetoric_v1.md",
+  "run_log": "data/speeches/mlk_1963_dream/tagging_runs/2026-11-26T144336_gemini-2.5-flash_x5.json",
+  "date": "2026-11-26",
+  "n_runs": 4,
+  "sentences": [
+    {
+      "seg_id": 1,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": true,
+      "note": "Speaker's personal statement and address to audience"
+    },
+    {
+      "seg_id": 2,
+      "devices": [
+        "STATISTIC"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 0,
+      "addressee": "NONE",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "Historical reference to Lincoln and 100 years."
+    },
+    {
+      "seg_id": 3,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "NONE",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "Metaphor of hope."
+    },
+    {
+      "seg_id": 4,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "GRIEF",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "Imagery of suffering."
+    },
+    {
+      "seg_id": 5,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "Metaphorical contrast of light and darkness."
+    },
+    {
+      "seg_id": 6,
+      "devices": [
+        "CONTRAST",
+        "STATISTIC"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": true,
+      "note": "Direct contrast and statistic showing continued oppression"
+    },
+    {
+      "seg_id": 7,
+      "devices": [
+        "ANAPHORA",
+        "STATISTIC"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Anaphora, emphasis on time."
+    },
+    {
+      "seg_id": 8,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Metaphor of crippling manacles and chains."
+    },
+    {
+      "seg_id": 9,
+      "devices": [
+        "ANAPHORA",
+        "STATISTIC"
+      ],
+      "emotion": "GRIEF",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": true,
+      "note": "Anaphora, image of isolation, third description of condition."
+    },
+    {
+      "seg_id": 10,
+      "devices": [
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "First 'I have a dream', statement of hope"
+    },
+    {
+      "seg_id": 11,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Quotation of American creed"
+    },
+    {
+      "seg_id": 12,
+      "devices": [
+        "ANAPHORA",
+        "CONTRAST"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Anaphora, contrast of groups."
+    },
+    {
+      "seg_id": 13,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Completion of a dream, image of unity."
+    },
+    {
+      "seg_id": 14,
+      "devices": [
+        "ANAPHORA",
+        "CONTRAST"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Anaphora, contrast of conditions, specific example."
+    },
+    {
+      "seg_id": 15,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "Short, emphatic anaphora"
+    },
+    {
+      "seg_id": 16,
+      "devices": [
+        "CONTRAST",
+        "PUNCHLINE",
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": true,
+      "note": "Personal testimony, core message of character over skin color."
+    },
+    {
+      "seg_id": 17,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "Anaphora, adds immediacy."
+    },
+    {
+      "seg_id": 18,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Anaphora, specific geographical focus."
+    },
+    {
+      "seg_id": 19,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Accusation against specific leader."
+    },
+    {
+      "seg_id": 20,
+      "devices": [
+        "CONTRAST",
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Vision of racial unity, contrast with current."
+    },
+    {
+      "seg_id": 21,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "Anaphora, adds immediacy."
+    },
+    {
+      "seg_id": 22,
+      "devices": [
+        "ANAPHORA",
+        "CONTRAST"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Anaphora, biblical allusion, contrast"
+    },
+    {
+      "seg_id": 23,
+      "devices": [
+        "PUNCHLINE",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Biblical quote continuation, list of transformations, powerful climax."
+    },
+    {
+      "seg_id": 24,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "Simple declaration of hope"
+    },
+    {
+      "seg_id": 25,
+      "devices": [
+        "ANAPHORA",
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Personal testimony, setting up anaphora."
+    },
+    {
+      "seg_id": 26,
+      "devices": [
+        "CONTRAST",
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Powerful contrast, punchline"
+    },
+    {
+      "seg_id": 27,
+      "devices": [
+        "ANAPHORA",
+        "CONTRAST"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Anaphora, contrast"
+    },
+    {
+      "seg_id": 28,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Anaphora, extended list of actions"
+    },
+    {
+      "seg_id": 29,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Sets up next lines, future vision"
+    },
+    {
+      "seg_id": 30,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "NONE",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "Song lyrics."
+    },
+    {
+      "seg_id": 31,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "NONE",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "Quoting song lyrics, anaphora"
+    },
+    {
+      "seg_id": 32,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Punchline, introduces 'let freedom ring' anaphora"
+    },
+    {
+      "seg_id": 33,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "Declarative statement, punchline"
+    },
+    {
+      "seg_id": 34,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Anaphora, specific location"
+    },
+    {
+      "seg_id": 35,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Anaphora, specific location"
+    },
+    {
+      "seg_id": 36,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Anaphora, specific location"
+    },
+    {
+      "seg_id": 37,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Anaphora, geographical call to action."
+    },
+    {
+      "seg_id": 38,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Anaphora, geographical call to action."
+    },
+    {
+      "seg_id": 39,
+      "devices": [
+        "ANAPHORA",
+        "CONTRAST"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Anaphora, introduces contrast to Southern states"
+    },
+    {
+      "seg_id": 40,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Anaphora, specific location"
+    },
+    {
+      "seg_id": 41,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Anaphora, geographical climax, list of three"
+    },
+    {
+      "seg_id": 42,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "Anaphora, confident assertion."
+    },
+    {
+      "seg_id": 43,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Anaphora, list of locations"
+    },
+    {
+      "seg_id": 44,
+      "devices": [
+        "PUNCHLINE",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Powerful list of united groups, climactic punchline"
+    },
+    {
+      "seg_id": 45,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": true,
+      "note": "Triumphant exclamation, completing the spiritual quote."
+    }
+  ],
+  "agreement": [
+    {
+      "seg_id": 1,
+      "n_runs": 4,
+      "applause_vote": 0.5,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:4/4|PERSONAL_TESTIMONY:3/4|PUNCHLINE:1/4|NONE:1/4",
+      "device_agreement": 0.833
+    },
+    {
+      "seg_id": 2,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "STATISTIC:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 3,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 4,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 5,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "CONTRAST:3/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 6,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "CONTRAST:4/4|STATISTIC:4/4|ACCUSATION:1/4|PUNCHLINE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 7,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:4/4|STATISTIC:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 8,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 9,
+      "n_runs": 4,
+      "applause_vote": 0.75,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|STATISTIC:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 10,
+      "n_runs": 4,
+      "applause_vote": 0.75,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PERSONAL_TESTIMONY:2/4|ANAPHORA:1/4|DIRECT_ADDRESS:1/4|NONE:1/4|PUNCHLINE:1/4",
+      "device_agreement": 0.688
+    },
+    {
+      "seg_id": 11,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:3/4|DIRECT_ADDRESS:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 12,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|CONTRAST:2/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 13,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:3/4|CONTRAST:1/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 14,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|CONTRAST:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 15,
+      "n_runs": 4,
+      "applause_vote": 0.5,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:4/4|PUNCHLINE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 16,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "CONTRAST:4/4|PERSONAL_TESTIMONY:4/4|PUNCHLINE:2/4",
+      "device_agreement": 0.833
+    },
+    {
+      "seg_id": 17,
+      "n_runs": 4,
+      "applause_vote": 0.5,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 18,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 19,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 20,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "CONTRAST:4/4|PUNCHLINE:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 21,
+      "n_runs": 4,
+      "applause_vote": 0.5,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 22,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|CONTRAST:4/4|LIST_OF_THREE:1/4",
+      "device_agreement": 0.917
+    },
+    {
+      "seg_id": 23,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "LIST_OF_THREE:4/4|PUNCHLINE:3/4|ANAPHORA:1/4",
+      "device_agreement": 0.833
+    },
+    {
+      "seg_id": 24,
+      "n_runs": 4,
+      "applause_vote": 0.5,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:2/4|DIRECT_ADDRESS:1/4|PUNCHLINE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 25,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|PERSONAL_TESTIMONY:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 26,
+      "n_runs": 4,
+      "applause_vote": 0.75,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "CONTRAST:4/4|PUNCHLINE:2/4|DIRECT_ADDRESS:1/4|ANAPHORA:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 27,
+      "n_runs": 4,
+      "applause_vote": 0.75,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|CONTRAST:4/4|DIRECT_ADDRESS:1/4|PUNCHLINE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 28,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:2/4|DIRECT_ADDRESS:1/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 29,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:2/4|DIRECT_ADDRESS:1/4|NONE:1/4",
+      "device_agreement": 0.625
+    },
+    {
+      "seg_id": 30,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 31,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:3/4|ANAPHORA:2/4",
+      "device_agreement": 0.5
+    },
+    {
+      "seg_id": 32,
+      "n_runs": 4,
+      "applause_vote": 0.75,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:3/4|ANAPHORA:1/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 33,
+      "n_runs": 4,
+      "applause_vote": 0.75,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:3/4|PUZZLE_SOLUTION:1/4|WARNING:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 34,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 35,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 36,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 37,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 38,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 39,
+      "n_runs": 4,
+      "applause_vote": 0.5,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:4/4|CONTRAST:4/4|LIST_OF_THREE:1/4|PUNCHLINE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 40,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 41,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:2/4|PUNCHLINE:1/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 42,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 43,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:2/4|DIRECT_ADDRESS:1/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 44,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/4|LIST_OF_THREE:4/4|DIRECT_ADDRESS:1/4|CONTRAST:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 45,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:3/4|NONE:1/4",
+      "device_agreement": 0.75
+    }
+  ]
+}
