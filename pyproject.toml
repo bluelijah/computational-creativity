@@ -19,6 +19,7 @@ dependencies = [
     "pydantic>=2.14.2",
     "sentence-transformers>=5.7.0",
     "soundfile>=0.14.0",
+    "streamlit>=1.68.0",
     "whisperx>=3.8.6",
 ]
 
