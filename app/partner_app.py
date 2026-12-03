@@ -5,8 +5,11 @@
 
 from __future__ import annotations
 
+import tempfile
 from datetime import datetime
+from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -41,14 +44,45 @@ def log(action: str, c: P.Contribution | None = None, **extra):
     S.save(ss.path)
 
 
-def add_text(text: str, new_passage: bool):
+def add_text(text: str, new_passage: bool, delivery: dict | None = None):
     sents = P.split_sentences(text)
     rows = P.read_passage(sents, S.draft, ss.provider).to_dict("records")
     if new_passage or not S.passages:
-        S.passages.append({"text": text, "tags": rows, "marks": []})
+        S.passages.append({"text": text, "tags": rows, "marks": [], **({"audio": delivery} if delivery else {})})
     else:
         S.passages[-1]["text"] += " " + text
         S.passages[-1]["tags"] += rows
+        if delivery:
+            S.passages[-1]["audio"] = delivery
+
+
+def add_audio(audio_bytes: bytes):
+    """Transcribe a recording, extract delivery features, add as a new passage."""
+    from speechart.delivery import extract_delivery
+    from speechart.transcribe import transcribe
+
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
+        f.write(audio_bytes)
+        tmp = Path(f.name)
+    try:
+        segments, words = transcribe(tmp)
+        text = " ".join(segments["text"].tolist()).strip()
+        if not text:
+            return None
+        frames, pauses = extract_delivery(tmp)
+        voiced = frames.dropna(subset=["pitch_hz"])
+        delivery = {
+            "duration_s": round(float(frames["time"].iloc[-1]), 1) if len(frames) else 0.0,
+            "n_pauses": int(len(pauses)),
+            "longest_pause_s": round(float(pauses["duration"].max()), 2) if len(pauses) else 0.0,
+            "pitch_mean_hz": round(float(voiced["pitch_hz"].mean()), 1) if len(voiced) else None,
+            "pitch_range_hz": round(float(voiced["pitch_hz"].max() - voiced["pitch_hz"].min()), 1) if len(voiced) else None,
+            "loudness_mean_db": round(float(frames["loudness_db"].mean()), 1),
+        }
+        add_text(text, new_passage=True, delivery=delivery)
+        return text
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def refresh_candidates():
@@ -103,10 +137,35 @@ with left:
                 chips.append(f"`{r['emotion'].lower()} {r['intensity']}`" + (f" · {devs}" if devs else "")
                              + (" · 👏" if r["invites_applause"] else ""))
             st.caption("  \n".join(chips))
+            if p.get("audio"):
+                a = p["audio"]
+                stats = [f"⏱ {a['duration_s']}s"]
+                if a.get("pitch_mean_hz"):
+                    stats.append(f"pitch {a['pitch_mean_hz']} Hz (range {a.get('pitch_range_hz', 0)} Hz)")
+                stats.append(f"loudness {a['loudness_mean_db']} dB")
+                if a["n_pauses"]:
+                    stats.append(f"{a['n_pauses']} pause{'s' if a['n_pauses'] > 1 else ''}"
+                                 f" (longest {a['longest_pause_s']}s)")
+                st.caption("🎙️ " + " · ".join(stats))
             for m in p["marks"]:
                 st.markdown(f"> {m}")
 
-    with st.form("passage", clear_on_submit=True):
+    tab1, tab2 = st.tabs(["Audio", "Text"])
+    with tab1:
+        st.caption("Record yourself saying the next passage out loud. "
+                   "The partner will transcribe it and analyse your delivery.")
+        recording = st.audio_input("Record a passage", sample_rate=16000)
+        if recording is not None:
+            with st.spinner("Transcribing and analysing your delivery…"):
+                text = add_audio(recording.getvalue())
+                if text:
+                    log("passage", text=text, source="audio")
+                    refresh_candidates()
+                    st.success(f"Transcribed: “{text[:120]}{'…' if len(text) > 120 else ''}”")
+                    st.rerun()
+                else:
+                    st.warning("Could not hear any speech in that recording. Try again.")
+    with tab2.form("passage", clear_on_submit=True):
         text = st.text_area("Next passage", height=120,
                             placeholder="Type a few sentences, as you would say them out loud.")
         if st.form_submit_button("Add passage", type="primary") and text.strip():
