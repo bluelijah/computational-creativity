@@ -41,6 +41,8 @@ dependencies = [
     "pandas>=2.3.3",
     "pyarrow<26 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "streamlit>=1.68.0",
+    "mistralai>=3.11.0",
+    "watchdog>=7.1.1",
 ]
 
 [build-system]

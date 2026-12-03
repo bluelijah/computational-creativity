@@ -68,7 +68,7 @@ with st.sidebar:
     S.planned_passages = st.slider("Planned passages", 3, 10, S.planned_passages)
     S.mode = st.radio("Mode", ["partner", "mirror"], horizontal=True,
                       help="partner: proposes contributions. mirror: only shows the analysis (control condition).")
-    ss.provider = st.radio("LLM", ["gemini", "claude"], horizontal=True)
+    ss.provider = st.radio("LLM", ["gemini", "claude", "mistral"], horizontal=True)
 
     st.subheader("Arc")
     target = arcs[S.target_arc]

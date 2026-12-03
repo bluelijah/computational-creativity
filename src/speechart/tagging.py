@@ -162,6 +162,51 @@ def tag_with_gemini(segments: pd.DataFrame, context: str, prompt_file: str = "rh
         return result
 
 
+MISTRAL_MODEL = "mistral-large-latest"
+
+
+def _mistral_key() -> str:
+    """MISTRAL_API_KEY from the environment, else from the gitignored .env file."""
+    import os
+
+    if os.environ.get("MISTRAL_API_KEY"):
+        return os.environ["MISTRAL_API_KEY"]
+    env = Path(__file__).resolve().parents[2] / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            if line.startswith("MISTRAL_API_KEY="):
+                return line.split("=", 1)[1].strip()
+    raise RuntimeError("Set MISTRAL_API_KEY (environment or AI-Art/.env)")
+
+
+def tag_with_mistral(segments: pd.DataFrame, context: str, prompt_file: str = "rhetoric_v1.md",
+                     model: str = MISTRAL_MODEL, log: list | None = None) -> SpeechAnnotation:
+    """Same prompt and schema as tag_with_claude, run on Mistral with structured outputs."""
+    from mistralai.client import Mistral
+
+    client = Mistral(api_key=_mistral_key())
+    response = client.chat.parse(
+        model=model,
+        max_tokens=16000,
+        messages=[{"role": "system", "content": (PROMPTS / prompt_file).read_text()},
+                  {"role": "user", "content": build_user_message(segments, context)}],
+        response_format=SpeechAnnotation,
+    )
+    content = response.choices[0].message.content
+    raw = ("".join(c.text for c in content if hasattr(c, "text")) if isinstance(content, list)
+           else content or "")
+    result = response.choices[0].message.parsed
+    if log is not None:
+        log.append({"time": _now(), "model": model,
+                    "status": "ok" if result is not None else "invalid_output", "raw_response": raw})
+    if result is None:
+        raise RuntimeError("mistral returned no parseable output")
+    missing = set(segments.seg_id) - {s.seg_id for s in result.sentences}
+    if missing:
+        raise RuntimeError(f"no annotation for seg_ids {sorted(missing)}")
+    return result
+
+
 def consensus(runs: list[SpeechAnnotation]) -> tuple[SpeechAnnotation, pd.DataFrame]:
     """Combine several independent tagging runs into one annotation plus agreement scores.
 

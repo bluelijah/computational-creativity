@@ -39,6 +39,7 @@ GEMINI_API_KEY=your-key-here
 
 Get a free key at [Google AI Studio](https://aistudio.google.com/apikey). To use Claude
 instead, set `ANTHROPIC_API_KEY` in your environment and pick "claude" in the app's sidebar.
+For Mistral, set `MISTRAL_API_KEY` (environment or `.env`) and pick "mistral".
 
 ## Running the rehearsal partner
 

@@ -88,7 +88,8 @@ def read_passage(sentences: list[str], draft_so_far: str, provider: str = "gemin
     segs = pd.DataFrame({"seg_id": range(len(sentences)), "text": sentences})
     context = ("A speech a user is drafting and rehearsing with a co-creative partner. "
                f"Earlier passages (context only, do not annotate): {draft_so_far[-1500:] or '(none yet)'}")
-    tag = tagging.tag_with_gemini if provider == "gemini" else tagging.tag_with_claude
+    tag = {"gemini": tagging.tag_with_gemini, "claude": tagging.tag_with_claude,
+           "mistral": tagging.tag_with_mistral}[provider]
     return tagging.to_table(tag(segs, context)).assign(text=sentences)
 
 
@@ -106,6 +107,17 @@ def generate(prompt: str, provider: str = "gemini") -> str:
         client = genai.Client(api_key=_gemini_key(), http_options=types.HttpOptions(api_version="v1beta"))
         r = client.models.generate_content(model=GEMINI_MODEL, contents=prompt)
         return r.text.strip().strip('"')
+    if provider == "mistral":
+        from mistralai.client import Mistral
+
+        from speechart.tagging import MISTRAL_MODEL, _mistral_key
+        r = Mistral(api_key=_mistral_key()).chat.complete(
+            model=MISTRAL_MODEL, max_tokens=300,
+            messages=[{"role": "user", "content": prompt}])
+        content = r.choices[0].message.content
+        if isinstance(content, list):
+            content = "".join(c.text for c in content if hasattr(c, "text"))
+        return (content or "").strip().strip('"')
     import anthropic
 
     from speechart.tagging import MODEL
