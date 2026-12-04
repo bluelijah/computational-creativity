@@ -1,7 +1,7 @@
-"""Tag each sentence with rhetorical devices and emotion (Claude or Gemini).
+"""Tag each sentence with rhetorical devices and emotion (Claude, Gemini or Mistral).
 
 Usage:
-    uv run python scripts/tag_sentences.py thunberg_2019_un [--provider gemini [--model NAME]] [--runs 5] [--force]
+    uv run python scripts/tag_sentences.py thunberg_2019_un [--provider gemini|mistral [--model NAME]] [--runs 5] [--force]
 
 The model is run --runs times independently (default 5) and the tags are
 combined by vote (see tagging.consensus). annotations.json holds the
@@ -9,7 +9,8 @@ consensus plus a per-sentence agreement record (applause_vote, emotion and
 device agreement), so every tag comes with how sure the runs were.
 
 Claude needs ANTHROPIC_API_KEY (or `ant auth login`); Gemini needs
-GEMINI_API_KEY in the environment or in AI-Art/.env (gitignored).
+GEMINI_API_KEY and Mistral needs MISTRAL_API_KEY in the environment
+or in AI-Art/.env (gitignored).
 Reads output/<id>/segments.csv (sentences before meta.speaker_start_s are
 skipped) and writes data/speeches/<id>/annotations.json, which is kept in
 git because it is costly to regenerate and is part of the research record.
@@ -26,8 +27,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from speechart.tagging import (GEMINI_MODEL, MODEL, PROMPTS, build_user_message, consensus,
-                               tag_with_claude, tag_with_gemini)
+from speechart.tagging import (GEMINI_MODEL, MISTRAL_MODEL, MODEL, PROMPTS, build_user_message, consensus,
+                               tag_with_claude, tag_with_gemini, tag_with_mistral)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -36,8 +37,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("speech_id", nargs="?", default="thunberg_2019_un")
     ap.add_argument("--force", action="store_true", help="overwrite existing annotations")
-    ap.add_argument("--provider", choices=["claude", "gemini"], default="claude")
-    ap.add_argument("--model", help=f"Gemini model (default {GEMINI_MODEL})", default=GEMINI_MODEL)
+    ap.add_argument("--provider", choices=["claude", "gemini", "mistral"], default="claude")
+    ap.add_argument("--model", help=f"model override (defaults: gemini={GEMINI_MODEL}, mistral={MISTRAL_MODEL})")
     ap.add_argument("--runs", type=int, default=5, help="independent runs to combine by vote (default 5)")
     args = ap.parse_args()
 
@@ -52,7 +53,8 @@ def main() -> None:
     seg = seg[seg.start >= meta.get("speaker_start_s", 0)]
     context = f"{meta['speaker']}, {meta['title']}, {meta['venue']}, {meta['date']}."
     prompt_file = "rhetoric_v1.md"
-    model = args.model if args.provider == "gemini" else MODEL
+    default_model = {"gemini": GEMINI_MODEL, "mistral": MISTRAL_MODEL}.get(args.provider, MODEL)
+    model = args.model or default_model
 
     # process record: everything sent and everything received, kept even if runs fail
     prompt_text = (PROMPTS / prompt_file).read_text()
@@ -73,6 +75,8 @@ def main() -> None:
             try:
                 if args.provider == "gemini":
                     results.append(tag_with_gemini(seg, context, prompt_file, model=model, log=entry["attempts"]))
+                elif args.provider == "mistral":
+                    results.append(tag_with_mistral(seg, context, prompt_file, model=model, log=entry["attempts"]))
                 else:
                     results.append(tag_with_claude(seg, context, prompt_file, log=entry["attempts"]))
                 entry["status"] = "ok"
@@ -89,7 +93,8 @@ def main() -> None:
         raise SystemExit(f"only {len(results)}/{args.runs} runs succeeded: not enough for a consensus")
     ann, agreement = consensus(results)
 
-    source = (f"{model} via {'Gemini' if args.provider == 'gemini' else 'Claude'} API, consensus of "
+    provider_name = {"gemini": "Gemini", "mistral": "Mistral", "claude": "Claude"}[args.provider]
+    source = (f"{model} via {provider_name} API, consensus of "
               f"{len(results)} independent runs (blind: transcript only)")
     dest.write_text(json.dumps({
         "source": source, "prompt": f"prompts/{prompt_file}", "run_log": str(log_path.relative_to(ROOT)),

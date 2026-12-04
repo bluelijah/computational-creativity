@@ -1,7 +1,7 @@
 """Run every pipeline step for one speech, in order.
 
 Usage:
-    uv run python scripts/run_pipeline.py <speech_id> [--from STEP] [--provider gemini|claude]
+    uv run python scripts/run_pipeline.py <speech_id> [--from STEP] [--provider gemini|claude|mistral]
 
 Expects data/speeches/<id>/audio.wav (make it with import_audio.py).
 Steps: delivery, transcribe, reactions, tag, timeline, draw.
@@ -39,11 +39,12 @@ def settings() -> dict:
 
     from speechart.delivery import DeliveryConfig
     from speechart.reactions import ReactionConfig
-    from speechart.tagging import GEMINI_MODEL, MODEL
+    from speechart.tagging import GEMINI_MODEL, MISTRAL_MODEL, MODEL
     from speechart.transcribe import TranscribeConfig
 
     return {"delivery": asdict(DeliveryConfig()), "transcribe": asdict(TranscribeConfig()),
-            "reactions": asdict(ReactionConfig()), "tagging": {"gemini": GEMINI_MODEL, "claude": MODEL}}
+            "reactions": asdict(ReactionConfig()),
+            "tagging": {"gemini": GEMINI_MODEL, "claude": MODEL, "mistral": MISTRAL_MODEL}}
 
 
 def log(entry: dict) -> None:
@@ -74,7 +75,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("speech_id")
     ap.add_argument("--from", dest="start", choices=STEPS, default=STEPS[0])
-    ap.add_argument("--provider", choices=["gemini", "claude"], default="gemini")
+    ap.add_argument("--provider", choices=["gemini", "claude", "mistral"], default="gemini")
     a = ap.parse_args()
 
     sid = a.speech_id
