@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import os
 import tempfile
 from datetime import datetime
 from pathlib import Path
@@ -14,7 +15,7 @@ import pandas as pd
 import streamlit as st
 
 from speechart import partner as P
-
+from speechart.tagging import _gemini_key, _mistral_key
 st.set_page_config(page_title="Rehearsal Partner", page_icon="🎙️", layout="wide")
 
 
@@ -116,7 +117,24 @@ with st.sidebar:
     S.planned_passages = st.slider("Planned passages", 3, 10, S.planned_passages)
     S.mode = st.radio("Mode", ["partner", "mirror"], horizontal=True,
                       help="partner: proposes contributions. mirror: only shows the analysis (control condition).")
-    ss.provider = st.radio("LLM", ["gemini", "claude", "mistral"], horizontal=True)
+
+    def _has_key(fn) -> bool:
+        try:
+            fn()
+            return True
+        except RuntimeError:
+            return False
+
+    available_llm_providers = []
+    if _has_key(_gemini_key):
+        available_llm_providers.append("gemini")
+    if _has_key(_mistral_key):
+        available_llm_providers.append("mistral")
+    if os.environ.get("ANTHROPIC_API_KEY") or (Path(__file__).resolve().parents[1] / ".env").exists() and \
+    any(l.startswith("ANTHROPIC_API_KEY=") for l in (Path(__file__).resolve().parents[1] / ".env").read_text().splitlines()):
+        available_llm_providers.append("claude")
+        
+    ss.provider = st.radio("LLM", available_llm_providers, horizontal=True)
     from speechart.transcribe import speechmatics_available
     st.caption("🎙️ Transcription: " + ("Speechmatics realtime" if speechmatics_available() else "WhisperX (local)"))
 
