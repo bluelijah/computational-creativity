@@ -30,16 +30,19 @@ uv sync
 uv run pytest
 ```
 
-Then add an LLM key. Create a file named `.env` in the repo root. It is gitignored, so it never
+Then add an LLM key for your preferred provider. Create a file named `.env` in the repo root. It is gitignored, so it never
 gets committed.
 
 ```
-GEMINI_API_KEY=your-key-here
+GEMINI_API_KEY=key-here
+MISTRAL_API_KEY=key-here
+SPEECHMATICS_API_KEY=key-here
 ```
 
 Get a free key at [Google AI Studio](https://aistudio.google.com/apikey). To use Claude
 instead, set `ANTHROPIC_API_KEY` in your environment and pick "claude" in the app's sidebar.
 For Mistral, set `MISTRAL_API_KEY` (environment or `.env`) and pick "mistral".
+Only LLMs that keys are provided for are shown in the partner app.
 
 ## Running the rehearsal partner
 
