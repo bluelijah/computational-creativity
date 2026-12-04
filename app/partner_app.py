@@ -24,10 +24,10 @@ st.set_page_config(page_title="Rehearsal Partner", page_icon="🎙️", layout="
 def resources():
     corpus = P.load_corpus()
     embed = P.Embedder()
-    return corpus, embed, embed(corpus.text.tolist()), P.corpus_arcs(corpus)
+    return corpus, embed, embed(corpus.text.tolist()), P.corpus_arcs(corpus), P.arc_profiles(corpus)
 
 
-corpus, embed, corpus_emb, arcs = resources()
+corpus, embed, corpus_emb, arcs, profiles = resources()
 ss = st.session_state
 if "session" not in ss:
     ss.session = P.Session()
@@ -78,6 +78,7 @@ def add_audio(audio_bytes: bytes):
         voiced = frames.dropna(subset=["pitch_hz"])
         word_count = 0
         speaking_rate_wpm = None
+        aligned_words = None
         if isinstance(words, pd.DataFrame) and "word" in words:
             aligned_words = words.dropna(subset=["word"])
             word_count = int(aligned_words["word"].astype(str).str.strip().ne("").sum())
@@ -85,15 +86,33 @@ def add_audio(audio_bytes: bytes):
                 speech_duration = float(aligned_words["end"].max() - aligned_words["start"].min())
                 if speech_duration > 0:
                     speaking_rate_wpm = round(word_count / speech_duration * 60, 1)
+        # Passage-ending delivery, with the same definitions as process.ending_stats,
+        # so the values line up with the corpus metrics in the arc charts.
+        t = frames["time"].to_numpy()
+        loud = frames["loudness_db"].to_numpy()
+        pit = frames["pitch_hz"].to_numpy()
+        end_t = (float(aligned_words["end"].max())
+                 if aligned_words is not None and {"start", "end"}.issubset(aligned_words.columns) and len(aligned_words)
+                 else float(t[-1]))
+        p_end = float(np.nanmean(pit[(t >= end_t - 0.5) & (t <= end_t)]))
+        p_before = float(np.nanmean(pit[(t >= end_t - 1.5) & (t < end_t - 0.5)]))
+        pitch_fall_st = (round(12 * np.log2(p_end / p_before), 2)
+                         if np.isfinite(p_end) and np.isfinite(p_before) and p_before > 0 else None)
+        peak_loudness_rel_db = (round(float(np.nanmax(loud[(t >= end_t - 3.0) & (t <= end_t)]))
+                                      - float(np.nanmean(loud)), 2)
+                                if len(frames) else None)
         delivery = {
             "duration_s": round(float(frames["time"].iloc[-1]), 1) if len(frames) else 0.0,
             "word_count": word_count,
             "speaking_rate_wpm": speaking_rate_wpm,
             "n_pauses": int(len(pauses)),
             "longest_pause_s": round(float(pauses["duration"].max()), 2) if len(pauses) else 0.0,
+            "mean_pause_s": round(float(pauses["duration"].mean()), 2) if len(pauses) else 0.0,
             "pitch_mean_hz": round(float(voiced["pitch_hz"].mean()), 1) if len(voiced) else None,
             "pitch_range_hz": round(float(voiced["pitch_hz"].max() - voiced["pitch_hz"].min()), 1) if len(voiced) else None,
+            "pitch_fall_st": pitch_fall_st,
             "loudness_mean_db": round(float(frames["loudness_db"].mean()), 1),
+            "peak_loudness_rel_db": peak_loudness_rel_db,
         }
         add_text(text, new_passage=True, delivery=delivery)
         return text
@@ -153,16 +172,39 @@ left, right = st.columns([3, 2], gap="large")
 
 with left:
     st.subheader("Your speech")
-    st.subheader("Arc")
-    target = arcs[S.target_arc]
+    st.subheader("Arc and delivery")
+    st.caption(f"You vs. {S.target_arc}, per passage. Delivery metrics appear for recorded passages.")
+    prof = profiles[S.target_arc]
     n = max(S.planned_passages, len(S.passages))
-    rows = []
-    for k in range(n):
-        f = min(int(k / S.planned_passages * 5), 4)
-        mine = (sum(r["intensity"] for r in S.passages[k]["tags"]) / len(S.passages[k]["tags"])
-                if k < len(S.passages) else None)
-        rows.append({"passage": k + 1, S.target_arc: target[f], "you": mine})
-    st.line_chart(pd.DataFrame(rows).set_index("passage"), y_label="intensity (0-3)")
+
+    def bin_of(k):
+        return min(int(k / S.planned_passages * 5), 4)
+
+    def your_intensity(p):
+        return sum(r["intensity"] for r in p["tags"]) / len(p["tags"]) if p["tags"] else None
+
+    # (corpus metric, axis label, reference transform, user value from one passage)
+    charts = [
+        ("intensity", "intensity (0-3)", lambda v: v, your_intensity),
+        ("pace_wps_last5s", "speaking rate (words/min)", lambda v: v * 60,
+         lambda p: (p.get("audio") or {}).get("speaking_rate_wpm")),
+        ("pause_after_s", "pause length (s)", lambda v: v,
+         lambda p: (p.get("audio") or {}).get("mean_pause_s")),
+        ("pitch_fall_st", "pitch fall at the end (semitones)", lambda v: v,
+         lambda p: (p.get("audio") or {}).get("pitch_fall_st")),
+        ("peak_loudness_rel_db", "peak loudness vs. typical (dB)", lambda v: v,
+         lambda p: (p.get("audio") or {}).get("peak_loudness_rel_db")),
+    ]
+    for start in range(0, len(charts), 3):
+        cols = st.columns(3)
+        for col, (metric, label, ref_fn, you_fn) in zip(cols, charts[start:start + 3]):
+            with col:
+                rows = []
+                for k in range(n):
+                    p = S.passages[k] if k < len(S.passages) else None
+                    rows.append({"passage": k + 1, S.target_arc: ref_fn(prof[metric][bin_of(k)]),
+                                 "you": you_fn(p) if p else None})
+                st.line_chart(pd.DataFrame(rows).set_index("passage"), y_label=label, height=170)
     
     if not S.passages:
         st.info("No passages yet. Start with your opening below.")
@@ -182,6 +224,8 @@ with left:
                     stats.append(f"{a['speaking_rate_wpm']} words/min")
                 if a.get("pitch_mean_hz"):
                     stats.append(f"pitch {a['pitch_mean_hz']} Hz (range {a.get('pitch_range_hz', 0)} Hz)")
+                if a.get("pitch_fall_st") is not None:
+                    stats.append(f"end pitch {a['pitch_fall_st']} st")
                 stats.append(f"loudness {a['loudness_mean_db']} dB")
                 if a["n_pauses"]:
                     stats.append(f"{a['n_pauses']} pause{'s' if a['n_pauses'] > 1 else ''}"
@@ -194,10 +238,11 @@ st.html("""
 <style>
 .st-key-audio_text_tabs {
     position: fixed;
-    bottom: 0;
+    bottom: 1em;
     z-index:1000;
-    padding: 3em;
+    padding: 1em;
     max-width: 60rem;
+    background: rgb(23, 22, 20);
 }
 </style>
 """)

@@ -48,11 +48,25 @@ def load_corpus() -> pd.DataFrame:
     return c
 
 
+def _bins(c: pd.DataFrame, bins: int) -> pd.Series:
+    return np.minimum((c.pos * bins).astype(int), bins - 1)
+
+
 def corpus_arcs(c: pd.DataFrame, bins: int = 5) -> dict[str, list[float]]:
     """Mean AI-rated intensity per fifth of each speech (the arcs in docs/structures.md)."""
-    b = np.minimum((c.pos * bins).astype(int), bins - 1)
-    t = c.assign(b=b).groupby(["speech", "b"]).intensity.mean().unstack()
+    t = c.assign(b=_bins(c, bins)).groupby(["speech", "b"]).intensity.mean().unstack()
     return {s: [round(float(v), 2) for v in row] for s, row in t.iterrows()}
+
+
+# Per-sentence delivery metrics of the corpus that a recorded passage can be
+# compared against (same definitions as process.ending_stats).
+ARC_METRICS = ["intensity", "pace_wps_last5s", "pause_after_s", "pitch_fall_st", "peak_loudness_rel_db"]
+
+
+def arc_profiles(c: pd.DataFrame, bins: int = 5) -> dict[str, dict[str, list[float]]]:
+    """Mean of each ARC_METRIC per fifth of each speech: the reference arc for every metric."""
+    t = c.assign(b=_bins(c, bins)).groupby(["speech", "b"])[ARC_METRICS].mean().unstack()
+    return {s: {m: [round(float(v), 2) for v in row[m]] for m in ARC_METRICS} for s, row in t.iterrows()}
 
 
 def applause_endings(c: pd.DataFrame) -> dict:
