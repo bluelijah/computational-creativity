@@ -59,20 +59,34 @@ def add_text(text: str, new_passage: bool, delivery: dict | None = None):
 def add_audio(audio_bytes: bytes):
     """Transcribe a recording, extract delivery features, add as a new passage."""
     from speechart.delivery import extract_delivery
-    from speechart.transcribe import transcribe
+    from speechart.transcribe import speechmatics_available, transcribe, transcribe_speechmatics
 
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
         f.write(audio_bytes)
         tmp = Path(f.name)
     try:
-        segments, words = transcribe(tmp)
+        if speechmatics_available():
+            segments, words = transcribe_speechmatics(tmp)
+        else:
+            segments, words = transcribe(tmp)
         text = " ".join(segments["text"].tolist()).strip()
         if not text:
             return None
         frames, pauses = extract_delivery(tmp)
         voiced = frames.dropna(subset=["pitch_hz"])
+        word_count = 0
+        speaking_rate_wpm = None
+        if isinstance(words, pd.DataFrame) and "word" in words:
+            aligned_words = words.dropna(subset=["word"])
+            word_count = int(aligned_words["word"].astype(str).str.strip().ne("").sum())
+            if word_count and {"start", "end"}.issubset(aligned_words.columns):
+                speech_duration = float(aligned_words["end"].max() - aligned_words["start"].min())
+                if speech_duration > 0:
+                    speaking_rate_wpm = round(word_count / speech_duration * 60, 1)
         delivery = {
             "duration_s": round(float(frames["time"].iloc[-1]), 1) if len(frames) else 0.0,
+            "word_count": word_count,
+            "speaking_rate_wpm": speaking_rate_wpm,
             "n_pauses": int(len(pauses)),
             "longest_pause_s": round(float(pauses["duration"].max()), 2) if len(pauses) else 0.0,
             "pitch_mean_hz": round(float(voiced["pitch_hz"].mean()), 1) if len(voiced) else None,
@@ -103,6 +117,8 @@ with st.sidebar:
     S.mode = st.radio("Mode", ["partner", "mirror"], horizontal=True,
                       help="partner: proposes contributions. mirror: only shows the analysis (control condition).")
     ss.provider = st.radio("LLM", ["gemini", "claude", "mistral"], horizontal=True)
+    from speechart.transcribe import speechmatics_available
+    st.caption("🎙️ Transcription: " + ("Speechmatics realtime" if speechmatics_available() else "WhisperX (local)"))
 
     st.subheader("Arc")
     target = arcs[S.target_arc]
@@ -140,6 +156,8 @@ with left:
             if p.get("audio"):
                 a = p["audio"]
                 stats = [f"⏱ {a['duration_s']}s"]
+                if a.get("speaking_rate_wpm") is not None:
+                    stats.append(f"{a['speaking_rate_wpm']} words/min")
                 if a.get("pitch_mean_hz"):
                     stats.append(f"pitch {a['pitch_mean_hz']} Hz (range {a.get('pitch_range_hz', 0)} Hz)")
                 stats.append(f"loudness {a['loudness_mean_db']} dB")
@@ -154,7 +172,7 @@ with left:
     with tab1:
         st.caption("Record yourself saying the next passage out loud. "
                    "The partner will transcribe it and analyse your delivery.")
-        recording = st.audio_input("Record a passage", sample_rate=16000)
+        recording = st.audio_input("Record a passage (focus this control and press Space)", sample_rate=16000)
         if recording is not None:
             with st.spinner("Transcribing and analysing your delivery…"):
                 text = add_audio(recording.getvalue())
