@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 import tempfile
 from datetime import datetime
@@ -138,16 +139,7 @@ with st.sidebar:
     from speechart.transcribe import speechmatics_available
     st.caption("🎙️ Transcription: " + ("Speechmatics realtime" if speechmatics_available() else "WhisperX (local)"))
 
-    st.subheader("Arc")
-    target = arcs[S.target_arc]
-    n = max(S.planned_passages, len(S.passages))
-    rows = []
-    for k in range(n):
-        f = min(int(k / S.planned_passages * 5), 4)
-        mine = (sum(r["intensity"] for r in S.passages[k]["tags"]) / len(S.passages[k]["tags"])
-                if k < len(S.passages) else None)
-        rows.append({"passage": k + 1, S.target_arc: target[f], "you": mine})
-    st.line_chart(pd.DataFrame(rows).set_index("passage"), y_label="intensity (0-3)")
+   
     st.caption(f"Session log: `{ss.path.relative_to(P.ROOT)}`")
 
 # ---------------------------------------------------------------- main
@@ -158,8 +150,20 @@ st.caption("Write your speech one passage at a time. The partner has studied Thu
 
 left, right = st.columns([3, 2], gap="large")
 
+
 with left:
     st.subheader("Your speech")
+    st.subheader("Arc")
+    target = arcs[S.target_arc]
+    n = max(S.planned_passages, len(S.passages))
+    rows = []
+    for k in range(n):
+        f = min(int(k / S.planned_passages * 5), 4)
+        mine = (sum(r["intensity"] for r in S.passages[k]["tags"]) / len(S.passages[k]["tags"])
+                if k < len(S.passages) else None)
+        rows.append({"passage": k + 1, S.target_arc: target[f], "you": mine})
+    st.line_chart(pd.DataFrame(rows).set_index("passage"), y_label="intensity (0-3)")
+    
     if not S.passages:
         st.info("No passages yet. Start with your opening below.")
     for k, p in enumerate(S.passages):
@@ -186,30 +190,49 @@ with left:
             for m in p["marks"]:
                 st.markdown(f"> {m}")
 
-    tab1, tab2 = st.tabs(["Audio", "Text"])
-    with tab1:
-        st.caption("Record yourself saying the next passage out loud. "
-                   "The partner will transcribe it and analyse your delivery.")
-        recording = st.audio_input("Record a passage (focus this control and press Space)", sample_rate=16000)
-        if recording is not None:
+st.html("""
+<style>
+.st-key-audio_text_tabs {
+    position: fixed;
+    bottom: 0;
+    z-index:1000;
+    padding: 3em;
+    max-width: 60rem;
+}
+</style>
+""")
+tab1, tab2 = st.tabs(["Audio", "Text"], key="audio_text_tabs")
+with tab1:
+    st.caption("Record yourself saying the next passage out loud. "
+                "The partner will transcribe it and analyse your delivery.")
+    recording = st.audio_input("Record a passage (focus this control and press Space)", sample_rate=16000)
+    if recording is not None:
+        audio_bytes = recording.getvalue()
+        fingerprint = hashlib.sha256(audio_bytes).hexdigest()
+        # st.audio_input keeps returning the last recording on every rerun;
+        # only process each distinct recording once.
+        if ss.get("last_audio_fp") == fingerprint:
+            st.caption("Recording already processed. Record a new passage to continue.")
+        else:
+            ss.last_audio_fp = fingerprint
             with st.spinner("Transcribing and analysing your delivery…"):
-                text = add_audio(recording.getvalue())
-                if text:
-                    log("passage", text=text, source="audio")
-                    refresh_candidates()
-                    st.success(f"Transcribed: “{text[:120]}{'…' if len(text) > 120 else ''}”")
-                    st.rerun()
-                else:
-                    st.warning("Could not hear any speech in that recording. Try again.")
-    with tab2.form("passage", clear_on_submit=True):
-        text = st.text_area("Next passage", height=120,
-                            placeholder="Type a few sentences, as you would say them out loud.")
-        if st.form_submit_button("Add passage", type="primary") and text.strip():
-            with st.spinner("The partner is reading your passage…"):
-                add_text(text.strip(), new_passage=True)
-                log("passage", text=text.strip())
+                text = add_audio(audio_bytes)
+            if text:
+                log("passage", text=text, source="audio")
                 refresh_candidates()
-            st.rerun()
+                st.success(f"Transcribed: “{text[:120]}{'…' if len(text) > 120 else ''}”")
+                st.rerun()
+            else:
+                st.warning("Could not hear any speech in that recording. Try again.")
+with tab2.form("passage", clear_on_submit=True):
+    text = st.text_area("Next passage", height=120,
+                        placeholder="Type a few sentences, as you would say them out loud.")
+    if st.form_submit_button("Add passage", type="primary") and text.strip():
+        with st.spinner("The partner is reading your passage…"):
+            add_text(text.strip(), new_passage=True)
+            log("passage", text=text.strip())
+            refresh_candidates()
+        st.rerun()
 
 with right:
     st.subheader("Partner")
@@ -252,3 +275,5 @@ with right:
 
     if S.accepted:
         st.caption("What you take: " + ", ".join(f"{k} {a}/{n}" for k, (a, n) in S.accepted.items()))
+
+st.space(220)
