@@ -1,0 +1,39 @@
+{
+  "speech_id": "farage_2016",
+  "started": "2026-12-03T21:43:32+00:00",
+  "provider": "mistral",
+  "model": "mistral-large-latest",
+  "n_runs_requested": 5,
+  "prompt_file": "prompts/rhetoric_v1.md",
+  "prompt_sha256": "db107ed4b257945f74784072397d6aa2cebad4a7d24a2a678f0822a04410be8b",
+  "user_message": "Speech context: Nigel Farage, Speech at the European Union, Brussels, Belgium, 2016-09-20.\n\nAnnotate every numbered sentence below. Return one entry per sentence, using the number in brackets as seg_id.\n\n[0] For the EFDD-Fraktion, Mr. Farage has the word.\n[1] Thank you very much for that.\n[2] Very warm welcome.\n[3] How things have changed.\n[4] Just a second, Mr. Farage.\n[5] Ladies and gentlemen,\n[6] One major quality of democracy is that you listen to those, even if you don't share their opinion.\n[7] Well, thank you, Mr. Schultz.\n[8] Isn't it funny?\n[9] You know, when I came here 17 years ago and I said that I wanted to lead a campaign to get Britain to leave the European Union,\n[10] you all laughed at me.\n[11] Well, I have to say, you're not laughing now, are you?\n[12] And the reason you're so upset, the reason you're so angry has been perfectly clear from all the angry exchanges this morning.\n[13] You, as a political project, are in denial.\n[14] You're in denial that your currency is failing.\n[15] You're in denial...\n[16] Well, just look at the Mediterranean.\n[17] No, no, no.\n[18] As a policy to impose poverty on Greece and the rest of the Mediterranean, you've done very well.\n[19] And you're in denial over Mrs. Merkel's call last year for as many people as possible to cross the Mediterranean into the European Union has led to massive divisions between countries and within countries.\n[20] But the biggest problem you've got, and the reason, the main reason the United Kingdom voted the way that it did, is you have, by stealth, by deception, without ever telling the truth to the British or the rest of the peoples of Europe, you have imposed upon them a political union.\n[21] You've imposed upon them a political union.\n[22] And when the people, in 2005, in the Netherlands and France, voted against that political union, when they rejected the constitution, you simply ignored them and brought the Lisbon Treaty in through the back door.\n[23] What happened last Thursday was a remarkable result.\n[24] It was indeed a seismic result, not just for British politics, for European politics, but perhaps even for global politics too.\n[25] Because what the little people did, what the ordinary people did, what the people who have been oppressed over the last few years and seen their living standards go down, they rejected the multinationals.\n[26] They rejected the merchant banks.\n[27] They rejected big politics.\n[28] And they said, actually, we want our country back.\n[29] We want our fishing waters back.\n[30] We want our borders back.\n[31] We want to be an independent, self-governing, normal nation.\n[32] And that is what we have done.\n[33] And that is what must happen.\n[34] And in doing so, we now offer a beacon of hope to Democrats across the rest of the European continent.\n[35] I'll make one prediction this morning.\n[36] The United Kingdom will not be the last member state to leave the European Union.\n[37] So the question, the question is, what do we do next?\n[38] Now, it is up to the British government to invoke Article 50.\n[39] And I have to say that I don't think we should spend too long in doing it.\n[40] I totally agree, Mr. Juncker, that the British people have voted.\n[41] We need to make sure that it happens.\n[42] But what I would like to see is a grown-up and sensible attitude to how we negotiate a different relationship.\n[43] Now, I know that virtually none of you have ever done a proper job in your lives, or worked in business, or worked in trade, or indeed ever created a job.\n[44] But listen.\n[45] Just listen.\n[46] Mr. Farage, just a second.\n[47] Mr. Farage, just a second.\n[48] Ladies and gentlemen, I have all my understanding for your confidence.\n[49] I understand that you are getting emotional and more, as you might be emotional and more.\n[50] So please, don't imitate.\n[51] Mr. Farage, I will tell you, Mr. Farage, that the colleagues in this house would never have done a good job.\n[52] They should not have to agree on others.\n[53] That's not so.\n[54] Thank you.\n[55] You are quite right, Mr. Schulz.\n[56] UKIP used to protest against the establishment, and now the establishment protests against UKIP.\n[57] So something has happened here.\n[58] Let us listen to some simple, pragmatic economics.\n[59] We, between us, between your countries and my country, we do an enormous amount of business in goods and services.\n[60] That trade is mutually beneficial to both of us.\n[61] That trade matters.\n[62] If you were to decide to cut off your noses, to spite your faces and to reject any idea of a sensible trade deal, the consequences would be far worse for you than it would be for us.\n[63] And even no deal is better for the United Kingdom than the current rotten deal that we've got.\n[64] But if we were to move to a position where tariffs were reintroduced on products like motorcars, then hundreds of thousands of German workers would risk losing their jobs.\n[65] So why don't we just be pragmatic, sensible, grown-up, realistic, and let's cut between us, let's cut between us a sensible, tariff-free deal.\n[66] And thereafter, and thereafter, recognize that the United Kingdom will be your friend, that we will trade with you, we will cooperate with you, we will be your best friends in the world.\n[67] But do that, do it sensibly, and allow us to go off and pursue our global ambitions and future.\n[68] Thank you.",
+  "runs": [
+    {
+      "run": 1,
+      "attempts": [],
+      "status": "failed: JSONDecodeError: Unterminated string starting at: line 525 column 19 (char 14016)"
+    },
+    {
+      "run": 2,
+      "attempts": [],
+      "status": "failed: JSONDecodeError: Expecting value: line 571 column 14 (char 14770)"
+    },
+    {
+      "run": 3,
+      "attempts": [],
+      "status": "failed: JSONDecodeError: Expecting ',' delimiter: line 693 column 1 (char 17853)"
+    },
+    {
+      "run": 4,
+      "attempts": [],
+      "status": "failed: JSONDecodeError: Unterminated string starting at: line 616 column 18 (char 16382)"
+    },
+    {
+      "run": 5,
+      "attempts": [],
+      "status": "failed: JSONDecodeError: Unterminated string starting at: line 1 column 2193 (char 2192)"
+    }
+  ],
+  "finished": "2026-12-03T21:55:07+00:00",
+  "n_runs_ok": 0
+}

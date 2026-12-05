@@ -1,0 +1,14 @@
+{
+  "id": "farage_2016",
+  "speaker": "Nigel Farage",
+  "title": "Speech at the European Union",
+  "date": "2016-09-20",
+  "venue": "Brussels, Belgium",
+  "tracked_phrase": "we call upon",
+  "language": "en",
+  "audio_file": "audio.wav",
+  "source": "You're not laughing now - Nigel Farage, June 2016-(1080p25).mp4",
+  "speaker_start_s": 0.0,
+  "notes": "audio.wav is gitignored; create it with scripts/import_audio.py from the source video. Set speaker_start_s after transcription if the recording opens with someone else.",
+  "aftermath_note": "No aftermath data: Wikipedia pageview API starts July 2015, GDELT DOC API starts 2017."
+}
