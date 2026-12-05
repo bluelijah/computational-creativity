@@ -10,7 +10,7 @@ device agreement), so every tag comes with how sure the runs were.
 
 Claude needs ANTHROPIC_API_KEY (or `ant auth login`); Gemini needs
 GEMINI_API_KEY and Mistral needs MISTRAL_API_KEY in the environment
-or in AI-Art/.env (gitignored).
+or in AI-Art/.env (gitignored).e
 Reads output/<id>/segments.csv (sentences before meta.speaker_start_s are
 skipped) and writes data/speeches/<id>/annotations.json, which is kept in
 git because it is costly to regenerate and is part of the research record.

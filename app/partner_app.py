@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from speechart import coach as C
 from speechart import partner as P
 from speechart.tagging import _gemini_key, _mistral_key
 st.set_page_config(page_title="Rehearsal Partner", page_icon="🎙️", layout="wide")
@@ -320,5 +321,72 @@ with right:
 
     if S.accepted:
         st.caption("What you take: " + ", ".join(f"{k} {a}/{n}" for k, (a, n) in S.accepted.items()))
+
+    # ------------------------------------------------------------ coach dashboard
+    if S.passages:
+        st.divider()
+        st.subheader("Coach")
+        st.caption(f"Scored against the {S.target_arc} style (Emotional arc to follow).")
+
+        ref_profile = C.build_reference_profile(corpus, S.target_arc)
+        all_scores: list[C.CoachScore] = []
+        for k, p in enumerate(S.passages):
+            bin_idx = min(int(k / max(S.planned_passages, 1) * 5), 4)
+            sc = C.score_passage(
+                p["tags"], p["text"], ref_profile,
+                delivery=p.get("audio"), bin_index=bin_idx,
+                provider=ss.provider, generate_fn=P.generate if S.mode == "partner" else None,
+            )
+            all_scores.append(sc)
+
+        latest = all_scores[-1]
+        prog = C.progress_summary(all_scores)
+
+        # Overall score
+        st.markdown(f"### OVERALL: {latest.overall:.0f}/100")
+        label = ("Excellent" if latest.overall >= 85 else "Good" if latest.overall >= 70
+                 else "Fair" if latest.overall >= 55 else "Needs work")
+        st.caption(label)
+
+        # Three separate scores (§8)
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Sound like them", f"{latest.sound_like:.0f}")
+        c2.metric("Speak like them", f"{latest.speak_like:.0f}")
+        c3.metric("Move people like them", f"{latest.move_like:.0f}")
+
+        # Dimension breakdown (§6 dashboard)
+        with st.expander("Dimension breakdown", expanded=False):
+            dims = pd.DataFrame({
+                "Dimension": ["Speaking delivery", "Historical authenticity",
+                              "Rhetorical techniques", "Communication effectiveness",
+                              "Emotional expression"],
+                "Score": [latest.speaking_delivery, latest.historical_authenticity,
+                          latest.rhetorical_techniques, latest.communication_effectiveness,
+                          latest.emotional_expression],
+            })
+            st.dataframe(dims, hide_index=True, use_container_width=True)
+
+            # Speaking metrics detail (§1)
+            if latest.speaking_metrics:
+                st.caption("Speaking metrics:")
+                sp_rows = [{"Metric": k.replace("_", " ").title(), "Value": v}
+                           for k, v in latest.speaking_metrics.items()]
+                st.dataframe(pd.DataFrame(sp_rows), hide_index=True, use_container_width=True)
+
+        # Feedback
+        st.success(f"**What went well:** {latest.what_went_well}")
+        st.warning(f"**What to improve:** {latest.what_to_improve}")
+        st.info(f"**Next practice objective:** {latest.next_objective}")
+
+        # Progress over time (§4)
+        if len(all_scores) > 1:
+            with st.expander(f"Progress over {prog['n_passages']} passages", expanded=False):
+                st.caption(f"First: {prog['first_overall']:.0f} → Latest: {prog['latest_overall']:.0f} "
+                           f"({prog['improvement']:+.1f}, {prog['trend']})")
+                chart_rows = [{"passage": i + 1, "overall": s.overall,
+                               "authenticity": s.historical_authenticity,
+                               "delivery": s.speaking_delivery}
+                              for i, s in enumerate(all_scores)]
+                st.line_chart(pd.DataFrame(chart_rows).set_index("passage"), height=200)
 
 st.space(220)

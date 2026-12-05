@@ -4,7 +4,7 @@ Usage:
     uv run python scripts/run_pipeline.py <speech_id> [--from STEP] [--provider gemini|claude|mistral]
 
 Expects data/speeches/<id>/audio.wav (make it with import_audio.py).
-Steps: delivery, transcribe, reactions, tag, timeline, draw.
+Steps: delivery, transcribe, reactions, tag, timeline, draw, coach.
 Sentence tagging is skipped if annotations.json exists (delete it or run
 tag_sentences.py --force to redo). Aftermath is skipped when meta.json
 configures no sources (e.g. speeches before 2015).
@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STEPS = ["delivery", "transcribe", "reactions", "tag", "timeline", "draw"]
+STEPS = ["delivery", "transcribe", "reactions", "tag", "timeline", "draw", "coach"]
 
 
 LOG: Path | None = None
@@ -109,6 +109,8 @@ def main() -> None:
             run(step, "scripts/build_timeline.py", sid)
         elif step == "draw":
             run(step, "scripts/draw.py", sid)
+        elif step == "coach":
+            run(step, "scripts/build_coach_profiles.py")
 
 
 if __name__ == "__main__":

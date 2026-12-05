@@ -181,30 +181,67 @@ def _mistral_key() -> str:
 
 def tag_with_mistral(segments: pd.DataFrame, context: str, prompt_file: str = "rhetoric_v1.md",
                      model: str = MISTRAL_MODEL, log: list | None = None) -> SpeechAnnotation:
-    """Same prompt and schema as tag_with_claude, run on Mistral with structured outputs."""
+    """Same prompt and schema as tag_with_claude, run on Mistral with structured outputs.
+
+    Retries on transient API errors (429, 5xx) with backoff and on replies the
+    SDK cannot parse (truncated JSON, empty content). Every attempt, its error
+    and the raw reply text are appended to `log` when given.
+    """
+    import time
+
     from mistralai.client import Mistral
+    from mistralai.client.errors import SDKError
 
     client = Mistral(api_key=_mistral_key())
-    response = client.chat.parse(
-        model=model,
-        max_tokens=16000,
-        messages=[{"role": "system", "content": (PROMPTS / prompt_file).read_text()},
-                  {"role": "user", "content": build_user_message(segments, context)}],
-        response_format=SpeechAnnotation,
-    )
-    content = response.choices[0].message.content
-    raw = ("".join(c.text for c in content if hasattr(c, "text")) if isinstance(content, list)
-           else content or "")
-    result = response.choices[0].message.parsed
-    if log is not None:
-        log.append({"time": _now(), "model": model,
-                    "status": "ok" if result is not None else "invalid_output", "raw_response": raw})
-    if result is None:
-        raise RuntimeError("mistral returned no parseable output")
-    missing = set(segments.seg_id) - {s.seg_id for s in result.sentences}
-    if missing:
-        raise RuntimeError(f"no annotation for seg_ids {sorted(missing)}")
-    return result
+    log = log if log is not None else []
+    # one JSON entry per segment: long speeches need more room than 16k tokens
+    max_tokens = max(16000, len(segments) * 400)
+    server_errors = invalid = 0
+    while True:
+        entry = {"time": _now(), "model": model, "max_tokens": max_tokens}
+        try:
+            response = client.chat.parse(
+                model=model,
+                max_tokens=max_tokens,
+                messages=[{"role": "system", "content": (PROMPTS / prompt_file).read_text()},
+                          {"role": "user", "content": build_user_message(segments, context)}],
+                response_format=SpeechAnnotation,
+            )
+        except SDKError as e:  # 429 / 5xx from Mistral or its CDN are usually temporary
+            status = getattr(getattr(e, "raw_response", None), "status_code", None)
+            log.append({**entry, "status": "server_error",
+                        "error": f"status {status}: {str(e)[:200]}"})
+            if status is not None and status < 500 and status != 429:
+                raise  # other 4xx won't get better by retrying
+            server_errors += 1
+            if server_errors > 5:
+                raise
+            wait = 15
+            print(f"{model}: status {status}, retrying in {wait} s")
+            time.sleep(wait)
+            continue
+        except ValueError as e:  # json.JSONDecodeError / pydantic ValidationError: truncated output
+            log.append({**entry, "status": "invalid_output", "error": f"{type(e).__name__}: {str(e)[:200]}"})
+            invalid += 1
+            if invalid > 2:
+                raise
+            print(f"{model}: output unparseable ({type(e).__name__}), retrying")
+            continue
+        content = response.choices[0].message.content
+        raw = ("".join(c.text for c in content if hasattr(c, "text")) if isinstance(content, list)
+               else content or "")
+        result = response.choices[0].message.parsed
+        log.append({**entry, "status": "ok" if result is not None else "invalid_output", "raw_response": raw})
+        if result is None:
+            invalid += 1
+            if invalid > 2:
+                raise RuntimeError("mistral returned no parseable output")
+            print(f"{model}: no parseable output, retrying")
+            continue
+        missing = set(segments.seg_id) - {s.seg_id for s in result.sentences}
+        if missing:
+            raise RuntimeError(f"no annotation for seg_ids {sorted(missing)}")
+        return result
 
 
 def consensus(runs: list[SpeechAnnotation]) -> tuple[SpeechAnnotation, pd.DataFrame]:
