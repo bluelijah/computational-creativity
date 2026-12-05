@@ -161,17 +161,6 @@ with st.sidebar:
 
    
     st.caption(f"Session log: `{ss.path.relative_to(P.ROOT)}`")
-
-# ---------------------------------------------------------------- main
-
-st.title("Rehearsal Partner")
-st.caption("Write your speech one passage at a time. The partner has studied Thunberg, Yousafzai and King, "
-           "and answers each passage with one idea you can take, change or leave.")
-
-left, right = st.columns([3, 2], gap="large")
-
-
-with left:
     st.subheader("Your speech")
     st.subheader("Arc and delivery")
     st.caption(f"You vs. {S.target_arc}, per passage. Delivery metrics appear for recorded passages.")
@@ -187,25 +176,35 @@ with left:
     # (corpus metric, axis label, reference transform, user value from one passage)
     charts = [
         ("intensity", "intensity (0-3)", lambda v: v, your_intensity),
-        ("pace_wps_last5s", "speaking rate (words/min)", lambda v: v * 60,
-         lambda p: (p.get("audio") or {}).get("speaking_rate_wpm")),
-        ("pause_after_s", "pause length (s)", lambda v: v,
-         lambda p: (p.get("audio") or {}).get("mean_pause_s")),
-        ("pitch_fall_st", "pitch fall at the end (semitones)", lambda v: v,
-         lambda p: (p.get("audio") or {}).get("pitch_fall_st")),
-        ("peak_loudness_rel_db", "peak loudness vs. typical (dB)", lambda v: v,
-         lambda p: (p.get("audio") or {}).get("peak_loudness_rel_db")),
+        # ("pace_wps_last5s", "speaking rate (words/min)", lambda v: v * 60,
+        # lambda p: (p.get("audio") or {}).get("speaking_rate_wpm")),
+        # ("pause_after_s", "pause length (s)", lambda v: v,
+        #  lambda p: (p.get("audio") or {}).get("mean_pause_s")),
+        # ("pitch_fall_st", "pitch fall at the end (semitones)", lambda v: v,
+        #  lambda p: (p.get("audio") or {}).get("pitch_fall_st")),
+        # ("peak_loudness_rel_db", "peak loudness vs. typical (dB)", lambda v: v,
+        #  lambda p: (p.get("audio") or {}).get("peak_loudness_rel_db")),
     ]
     for start in range(0, len(charts), 3):
-        cols = st.columns(3)
+        cols = st.columns(1)
         for col, (metric, label, ref_fn, you_fn) in zip(cols, charts[start:start + 3]):
             with col:
                 rows = []
                 for k in range(n):
                     p = S.passages[k] if k < len(S.passages) else None
                     rows.append({"passage": k + 1, S.target_arc: ref_fn(prof[metric][bin_of(k)]),
-                                 "you": you_fn(p) if p else None})
+                                "you": you_fn(p) if p else None})
                 st.line_chart(pd.DataFrame(rows).set_index("passage"), y_label=label, height=170)
+# ---------------------------------------------------------------- main
+
+# st.title("Rehearsal Partner")
+# st.caption("Write your speech one passage at a time. The partner has studied Thunberg, Yousafzai and King, "
+#            "and answers each passage with one idea you can take, change or leave.")
+
+left, right = st.columns([3, 2], gap="large")
+
+
+with right:
     
     if not S.passages:
         st.info("No passages yet. Start with your opening below.")
@@ -280,51 +279,51 @@ with tab2.form("passage", clear_on_submit=True):
             refresh_candidates()
         st.rerun()
 
-with right:
-    st.subheader("Partner")
-    if S.mode == "mirror":
-        st.info("Mirror mode: the analysis is shown under each passage; the partner makes no suggestions.")
-    elif not ss.cands:
-        st.write("Waiting for your first passage.")
-    elif ss.idx >= len(ss.cands):
-        st.write("That's all I have for this passage. Add the next one.")
-    else:
-        c = ss.cands[ss.idx]
-        with st.container(border=True):
-            st.caption(c.kind.upper())
-            st.markdown(f"### {c.headline}")
-            st.markdown(c.body)
-            line = st.text_input("Proposed line (edit freely)", c.line, key=f"line{len(S.log)}") if c.line else ""
-            a, b, r = st.columns(3)
-            if a.button("Accept", type="primary", use_container_width=True):
-                edited = line != c.line
-                with st.spinner("Adding…"):
-                    if c.kind == "device" and line:
-                        add_text(line, new_passage=False)
-                    elif c.kind == "delivery":
-                        S.passages[-1]["marks"].append(line or c.line)
-                    log("edit" if edited else "accept", c, final=line)
-                ss.idx = len(ss.cands)
-                st.rerun()
-            if b.button("Another idea", use_container_width=True):
-                log("skip", c)
-                ss.idx += 1
-                if ss.idx < len(ss.cands):
-                    log("shown", ss.cands[ss.idx])
-                st.rerun()
-            if r.button("Reject", use_container_width=True):
-                log("reject", c)
-                ss.idx += 1
-                if ss.idx < len(ss.cands):
-                    log("shown", ss.cands[ss.idx])
-                st.rerun()
+with left:
+    # st.subheader("Partner")
+    # if S.mode == "mirror":
+    #     st.info("Mirror mode: the analysis is shown under each passage; the partner makes no suggestions.")
+    # elif not ss.cands:
+    #     st.write("Waiting for your first passage.")
+    # elif ss.idx >= len(ss.cands):
+    #     st.write("That's all I have for this passage. Add the next one.")
+    # else:
+    #     c = ss.cands[ss.idx]
+    #     with st.container(border=True):
+    #         st.caption(c.kind.upper())
+    #         st.markdown(f"### {c.headline}")
+    #         st.markdown(c.body)
+    #         line = st.text_input("Proposed line (edit freely)", c.line, key=f"line{len(S.log)}") if c.line else ""
+    #         a, b, r = st.columns(3)
+    #         if a.button("Accept", type="primary", use_container_width=True):
+    #             edited = line != c.line
+    #             with st.spinner("Adding…"):
+    #                 if c.kind == "device" and line:
+    #                     add_text(line, new_passage=False)
+    #                 elif c.kind == "delivery":
+    #                     S.passages[-1]["marks"].append(line or c.line)
+    #                 log("edit" if edited else "accept", c, final=line)
+    #             ss.idx = len(ss.cands)
+    #             st.rerun()
+    #         if b.button("Another idea", use_container_width=True):
+    #             log("skip", c)
+    #             ss.idx += 1
+    #             if ss.idx < len(ss.cands):
+    #                 log("shown", ss.cands[ss.idx])
+    #             st.rerun()
+    #         if r.button("Reject", use_container_width=True):
+    #             log("reject", c)
+    #             ss.idx += 1
+    #             if ss.idx < len(ss.cands):
+    #                 log("shown", ss.cands[ss.idx])
+    #             st.rerun()
 
     if S.accepted:
         st.caption("What you take: " + ", ".join(f"{k} {a}/{n}" for k, (a, n) in S.accepted.items()))
 
     # ------------------------------------------------------------ coach dashboard
     if S.passages:
-        st.divider()
+        #st.divider()
         st.subheader("Coach")
         st.caption(f"Scored against the {S.target_arc} style (Emotional arc to follow).")
 
