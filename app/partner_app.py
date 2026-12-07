@@ -184,14 +184,16 @@ div:has(> .st-key-composer) {{ position: sticky; bottom: 0.75rem; z-index: 1000;
     box-shadow: 0 10px 28px rgba(17, 24, 39, 0.14);
 }}
 /* input box: blue tab highlight, blue active tab, blue Add passage button */
-.st-key-composer .react-aria-SelectionIndicator {{ background-color: {BLUE} !important; }}
-.st-key-composer [data-testid="stTab"][aria-selected="true"],
-.st-key-composer [data-testid="stTab"][aria-selected="true"] p {{ color: {BLUE} !important; }}
+[class*="st-key-composer"] .react-aria-SelectionIndicator {{ background-color: {BLUE} !important; }}
+[class*="st-key-composer"] [data-testid="stTab"][aria-selected="true"],
+[class*="st-key-composer"] [data-testid="stTab"][aria-selected="true"] p {{ color: {BLUE} !important; }}
+.st-key-composer_side {{ border-top: 4px solid {BLUE}; padding-top: 0.5rem; }}
+section[data-testid="stSidebar"] {{ min-width: 24rem; }}
 .st-key-add_passage button {{ background-color: {BLUE} !important; border-color: {BLUE} !important; color: #FFFFFF !important; }}
 .st-key-add_passage button:hover {{ background-color: #0A4BB8 !important; border-color: #0A4BB8 !important; }}
 @media (prefers-color-scheme: dark) {{
-  .st-key-composer [data-testid="stTab"][aria-selected="true"],
-  .st-key-composer [data-testid="stTab"][aria-selected="true"] p {{ color: #7EA6EE !important; }}
+  [class*="st-key-composer"] [data-testid="stTab"][aria-selected="true"],
+  [class*="st-key-composer"] [data-testid="stTab"][aria-selected="true"] p {{ color: #7EA6EE !important; }}
   .rp-them {{ color: #7EA6EE; }}
   .rp-ok {{ color: #5FD08F; }}
   .st-key-composer {{ background: #1A1D23; border-color: #2B2F38; box-shadow: 0 10px 28px rgba(0,0,0,0.5); }}
@@ -199,10 +201,9 @@ div:has(> .st-key-composer) {{ position: sticky; bottom: 0.75rem; z-index: 1000;
 </style>
 """)
 
-# ---------------------------------------------------------------- sidebar: setup only
+# ---------------------------------------------------------------- sidebar: setup (collapses after passage 1)
 
-with st.sidebar:
-    st.header("Setup")
+with st.sidebar, st.expander("Setup", expanded=not S.passages, icon=":material/tune:"):
     S.topic = st.text_input("What is your speech about?", S.topic)
     choices = list(arcs)
     S.target_arc = st.selectbox("Speech to learn from", choices,
@@ -301,8 +302,8 @@ left, right = st.columns(2, gap="large")
 with left:
     st.html('<div class="rp-next">' + ("Start with your opening in the box below. Type it, or record it out loud."
                                        if not S.passages else
-                                       f"Passage {len(S.passages) + 1} goes here. On the right: what {ref_short} "
-                                       "does at this point of the speech.") + "</div>")
+                                       f"Passage {len(S.passages) + 1} goes here: write it in the left bar under "
+                                       f"<b>Your speech</b>. On the right: what {ref_short} does at this point.") + "</div>")
 with right, st.container(border=True):
     st.markdown(f"**Coming up in {ref_short}'s speech**")
     ref_part(bin_of(len(S.passages)), height=200)
@@ -473,37 +474,48 @@ HOW_TO = ("Build your speech first: type it passage by passage in **Type your sp
           "passage by passage: you get recommendations on how to say and present it (pace, pauses, how your "
           "sentences end) compared with the speech you chose.")
 
-with st.container(key="composer"):
-    st.markdown(":material/info: **Type first, then speak.**", help=HOW_TO)
-    tab_text, tab_audio = st.tabs(["Type your speech", "Speak your speech"])
-    with tab_text, st.container(border=True):
-        with st.form("passage", clear_on_submit=True, border=False):
-            text = st.text_area("Next passage", height=100, label_visibility="collapsed",
-                                placeholder="Type a few sentences, as you would say them out loud.")
-            if st.form_submit_button("Add passage", type="primary", key="add_passage") and text.strip():
-                with st.spinner("The partner is reading your passage…"):
-                    add_text(text.strip(), new_passage=True)
-                    log("passage", text=text.strip())
-                    refresh_candidates()
-                st.rerun()
-    with tab_audio, st.container(border=True):
-        recording = st.audio_input("Read your next passage out loud (focus this control and press Space)",
-                                   sample_rate=16000)
-        if recording is not None:
-            audio_bytes = recording.getvalue()
-            fingerprint = hashlib.sha256(audio_bytes).hexdigest()
-            # st.audio_input keeps returning the last recording on every rerun;
-            # only process each distinct recording once.
-            if ss.get("last_audio_fp") == fingerprint:
-                st.caption("Recording already processed. Record a new passage to continue.")
-            else:
-                ss.last_audio_fp = fingerprint
-                with st.spinner("Transcribing and analyzing your delivery…"):
-                    text = add_audio(audio_bytes)
-                if text:
-                    log("passage", text=text, source="audio")
-                    with st.spinner("The partner is thinking…"):
+def render_composer(key: str, text_height: int):
+    """The Type / Speak entry box. `key` picks the styling: pinned in the page, or in the sidebar."""
+    with st.container(key=key):
+        st.markdown(":material/info: **Type first, then speak.**", help=HOW_TO)
+        tab_text, tab_audio = st.tabs(["Type your speech", "Speak your speech"])
+        with tab_text, st.container(border=True):
+            with st.form("passage", clear_on_submit=True, border=False):
+                text = st.text_area("Next passage", height=text_height, label_visibility="collapsed",
+                                    placeholder="Type a few sentences, as you would say them out loud.")
+                if st.form_submit_button("Add passage", type="primary", key="add_passage") and text.strip():
+                    with st.spinner("The partner is reading your passage…"):
+                        add_text(text.strip(), new_passage=True)
+                        log("passage", text=text.strip())
                         refresh_candidates()
                     st.rerun()
+        with tab_audio, st.container(border=True):
+            recording = st.audio_input("Read your next passage out loud (focus this control and press Space)",
+                                       sample_rate=16000)
+            if recording is not None:
+                audio_bytes = recording.getvalue()
+                fingerprint = hashlib.sha256(audio_bytes).hexdigest()
+                # st.audio_input keeps returning the last recording on every rerun;
+                # only process each distinct recording once.
+                if ss.get("last_audio_fp") == fingerprint:
+                    st.caption("Recording already processed. Record a new passage to continue.")
                 else:
-                    st.warning("Could not hear any speech in that recording. Try again.")
+                    ss.last_audio_fp = fingerprint
+                    with st.spinner("Transcribing and analyzing your delivery…"):
+                        text = add_audio(audio_bytes)
+                    if text:
+                        log("passage", text=text, source="audio")
+                        with st.spinner("The partner is thinking…"):
+                            refresh_candidates()
+                        st.rerun()
+                    else:
+                        st.warning("Could not hear any speech in that recording. Try again.")
+
+
+if not S.passages:
+    render_composer("composer", 100)          # first passage: a big box pinned to the bottom of the page
+else:
+    with st.sidebar:                          # afterwards: tucked into the left bar so the results stay readable
+        st.markdown("#### Your speech")
+        st.caption(f"Passage {len(S.passages) + 1} of {S.planned_passages}")
+        render_composer("composer_side", 180)
