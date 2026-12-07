@@ -180,10 +180,18 @@ st.html(f"""
 div:has(> .st-key-composer) {{ position: sticky; bottom: 0.75rem; z-index: 1000; }}
 .st-key-composer {{
     padding: 0.6rem 1.1rem 0.9rem; margin-top: 1.5rem;
-    background: #FFFFFF; border: 1px solid #E5E7EB; border-top: 4px solid {RED}; border-radius: 0.6rem;
+    background: #FFFFFF; border: 1px solid #E5E7EB; border-top: 4px solid {BLUE}; border-radius: 0.6rem;
     box-shadow: 0 10px 28px rgba(17, 24, 39, 0.14);
 }}
+/* input box: blue tab highlight, blue active tab, blue Add passage button */
+.st-key-composer .react-aria-SelectionIndicator {{ background-color: {BLUE} !important; }}
+.st-key-composer [data-testid="stTab"][aria-selected="true"],
+.st-key-composer [data-testid="stTab"][aria-selected="true"] p {{ color: {BLUE} !important; }}
+.st-key-add_passage button {{ background-color: {BLUE} !important; border-color: {BLUE} !important; color: #FFFFFF !important; }}
+.st-key-add_passage button:hover {{ background-color: #0A4BB8 !important; border-color: #0A4BB8 !important; }}
 @media (prefers-color-scheme: dark) {{
+  .st-key-composer [data-testid="stTab"][aria-selected="true"],
+  .st-key-composer [data-testid="stTab"][aria-selected="true"] p {{ color: #7EA6EE !important; }}
   .rp-them {{ color: #7EA6EE; }}
   .rp-ok {{ color: #5FD08F; }}
   .st-key-composer {{ background: #1A1D23; border-color: #2B2F38; box-shadow: 0 10px 28px rgba(0,0,0,0.5); }}
@@ -460,10 +468,26 @@ with st.expander("Scores, arc and delivery data", expanded=False):
 
 # ---------------------------------------------------------------- input box (pinned to the bottom, full width)
 
+HOW_TO = ("Build your speech first: type it passage by passage in **Type your speech** and work with the "
+          "partner's ideas until the text is right. Then switch to **Speak your speech** and read it out loud, "
+          "passage by passage: you get recommendations on how to say and present it (pace, pauses, how your "
+          "sentences end) compared with the speech you chose.")
+
 with st.container(key="composer"):
-    tab_audio, tab_text = st.tabs(["Speak", "Type"])
-    with tab_audio:
-        recording = st.audio_input("Record your next passage (focus this control and press Space)",
+    st.markdown(":material/info: **Type first, then speak.**", help=HOW_TO)
+    tab_text, tab_audio = st.tabs(["Type your speech", "Speak your speech"])
+    with tab_text, st.container(border=True):
+        with st.form("passage", clear_on_submit=True, border=False):
+            text = st.text_area("Next passage", height=100, label_visibility="collapsed",
+                                placeholder="Type a few sentences, as you would say them out loud.")
+            if st.form_submit_button("Add passage", type="primary", key="add_passage") and text.strip():
+                with st.spinner("The partner is reading your passage…"):
+                    add_text(text.strip(), new_passage=True)
+                    log("passage", text=text.strip())
+                    refresh_candidates()
+                st.rerun()
+    with tab_audio, st.container(border=True):
+        recording = st.audio_input("Read your next passage out loud (focus this control and press Space)",
                                    sample_rate=16000)
         if recording is not None:
             audio_bytes = recording.getvalue()
@@ -483,12 +507,3 @@ with st.container(key="composer"):
                     st.rerun()
                 else:
                     st.warning("Could not hear any speech in that recording. Try again.")
-    with tab_text.form("passage", clear_on_submit=True, border=False):
-        text = st.text_area("Next passage", height=100, label_visibility="collapsed",
-                            placeholder="Type a few sentences, as you would say them out loud.")
-        if st.form_submit_button("Add passage", type="primary") and text.strip():
-            with st.spinner("The partner is reading your passage…"):
-                add_text(text.strip(), new_passage=True)
-                log("passage", text=text.strip())
-                refresh_candidates()
-            st.rerun()
