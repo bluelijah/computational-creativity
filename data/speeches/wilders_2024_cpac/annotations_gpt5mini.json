@@ -1,0 +1,2467 @@
+{
+  "source": "gpt-5-mini via OpenAI API, consensus of 5 independent runs (blind: transcript only)",
+  "prompt": "prompts/rhetoric_v1.md",
+  "run_log": "data\\speeches\\wilders_2024_cpac\\tagging_runs\\2026-11-27T195343_gpt-5-mini_x5.json",
+  "date": "2026-11-27",
+  "n_runs": 5,
+  "sentences": [
+    {
+      "seg_id": 4,
+      "devices": [
+        "STATISTIC",
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": true,
+      "note": "reports election win and seat increase"
+    },
+    {
+      "seg_id": 5,
+      "devices": [
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 0,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "announces government formation negotiations"
+    },
+    {
+      "seg_id": 6,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "expresses hope negotiation will succeed"
+    },
+    {
+      "seg_id": 7,
+      "devices": [
+        "DIRECT_ADDRESS"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 0,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "requests attention ('So please')"
+    },
+    {
+      "seg_id": 8,
+      "devices": [
+        "DIRECT_ADDRESS"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 1,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "asks to address the Dutch press"
+    },
+    {
+      "seg_id": 9,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "DISBELIEF",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "reports press claim that speaking will kill negotiations"
+    },
+    {
+      "seg_id": 10,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "says he will disappoint the press/refuse claim"
+    },
+    {
+      "seg_id": 11,
+      "devices": [
+        "PERSONAL_TESTIMONY",
+        "CONTRAST"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": true,
+      "note": "refuses to derail negotiations, cites responsibility from victory"
+    },
+    {
+      "seg_id": 12,
+      "devices": [
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "SELF",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": true,
+      "note": "states responsibility to country and people"
+    },
+    {
+      "seg_id": 13,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "tells Dutch press to go home if uninterested in negotiations"
+    },
+    {
+      "seg_id": 14,
+      "devices": [
+        "PERSONAL_TESTIMONY",
+        "DIRECT_ADDRESS"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "Addresses crowd, invokes 'shoulders of giants' and martyrs"
+    },
+    {
+      "seg_id": 15,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "STATISTIC"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "mentions Reagan and CPAC anniversary (1974, 50 years)"
+    },
+    {
+      "seg_id": 16,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 0,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "states much has changed in 50 years"
+    },
+    {
+      "seg_id": 17,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "gives positive example: liberation of Eastern Europe"
+    },
+    {
+      "seg_id": 18,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "GRIEF",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "introduces negative changes"
+    },
+    {
+      "seg_id": 19,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "FEAR",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "says things changed for the worse"
+    },
+    {
+      "seg_id": 20,
+      "devices": [
+        "WARNING"
+      ],
+      "emotion": "FEAR",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "announces new and serious threats"
+    },
+    {
+      "seg_id": 21,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "argues CPAC remains necessary"
+    },
+    {
+      "seg_id": 22,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "emphasizes CPAC needed more than ever"
+    },
+    {
+      "seg_id": 23,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "NONE",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "quotes Churchill on courage"
+    },
+    {
+      "seg_id": 24,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "affirms Churchill was right"
+    },
+    {
+      "seg_id": 25,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "links courage, bravery and victory"
+    },
+    {
+      "seg_id": 26,
+      "devices": [
+        "LIST_OF_THREE",
+        "DIRECT_ADDRESS"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "three parallel infinitives: encourage, call, support"
+    },
+    {
+      "seg_id": 27,
+      "devices": [
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "NONE",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "expresses happiness to be in Hungary"
+    },
+    {
+      "seg_id": 28,
+      "devices": [
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "mentions wife and meeting Orb\u00e1n"
+    },
+    {
+      "seg_id": 29,
+      "devices": [
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "praises Orb\u00e1n as defender of country and Judeo-Christian values"
+    },
+    {
+      "seg_id": 30,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "asserts he protects Hungarians (short claim)"
+    },
+    {
+      "seg_id": 31,
+      "devices": [
+        "WARNING",
+        "CONTRAST"
+      ],
+      "emotion": "FEAR",
+      "intensity": 3,
+      "addressee": "LEADERS",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "praises Orb\u00e1n's immigration stance then introduces two existential threats (internal/external)"
+    },
+    {
+      "seg_id": 32,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "denounces cultural relativism and lists removed values"
+    },
+    {
+      "seg_id": 33,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "DISBELIEF",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "summarizes relativist view as subjective"
+    },
+    {
+      "seg_id": 34,
+      "devices": [
+        "ANAPHORA",
+        "ACCUSATION"
+      ],
+      "emotion": "DISBELIEF",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "repeats 'Everything is relative' for emphasis"
+    },
+    {
+      "seg_id": 35,
+      "devices": [
+        "ANAPHORA",
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "continues repetition about lack of value"
+    },
+    {
+      "seg_id": 36,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 0,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "intro to who sends that message"
+    },
+    {
+      "seg_id": 37,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "blames 'leftish elites' for that message"
+    },
+    {
+      "seg_id": 38,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "accuses left of selling countries out"
+    },
+    {
+      "seg_id": 39,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "claims elimination of national sovereignty"
+    },
+    {
+      "seg_id": 40,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "says they wrecked economies sometimes"
+    },
+    {
+      "seg_id": 41,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "claims abolition of national currency"
+    },
+    {
+      "seg_id": 42,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "claims they destroyed farmers"
+    },
+    {
+      "seg_id": 43,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "claims ruin of middle class"
+    },
+    {
+      "seg_id": 44,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "claims perversion of education (sentence unfinished)"
+    },
+    {
+      "seg_id": 45,
+      "devices": [
+        "ACCUSATION",
+        "CONTRAST"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "says elites opened borders to mass immigration"
+    },
+    {
+      "seg_id": 46,
+      "devices": [
+        "WARNING"
+      ],
+      "emotion": "FEAR",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "introduces demographic external threat"
+    },
+    {
+      "seg_id": 47,
+      "devices": [
+        "WARNING",
+        "PUNCHLINE"
+      ],
+      "emotion": "FEAR",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "says 'the writing is on the wall' (ominous)"
+    },
+    {
+      "seg_id": 48,
+      "devices": [
+        "STATISTIC"
+      ],
+      "emotion": "FEAR",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "SCIENCE_NUMBERS",
+      "invites_applause": false,
+      "note": "gives African population projection (quadruple from 1.4 billion)"
+    },
+    {
+      "seg_id": 49,
+      "devices": [
+        "STATISTIC"
+      ],
+      "emotion": "FEAR",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "SCIENCE_NUMBERS",
+      "invites_applause": false,
+      "note": "completes projection to almost five billion by end of century"
+    },
+    {
+      "seg_id": 50,
+      "devices": [
+        "STATISTIC"
+      ],
+      "emotion": "FEAR",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "SCIENCE_NUMBERS",
+      "invites_applause": true,
+      "note": "claims one-third want to migrate to Europe"
+    },
+    {
+      "seg_id": 51,
+      "devices": [
+        "ACCUSATION",
+        "CONTRAST"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "INACTION",
+      "invites_applause": true,
+      "note": "accuses governments of inundating Europe with mass immigration and distinguishing 'not real refugees' vs others"
+    },
+    {
+      "seg_id": 52,
+      "devices": [
+        "STATISTIC"
+      ],
+      "emotion": "FEAR",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "characterizes migrants as young single men"
+    },
+    {
+      "seg_id": 53,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "notes migrants also from Asia, not only Africa"
+    },
+    {
+      "seg_id": 54,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "claims immigrants do not benefit societies"
+    },
+    {
+      "seg_id": 55,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "INACTION",
+      "invites_applause": true,
+      "note": "says immigrants cost money and strain welfare"
+    },
+    {
+      "seg_id": 56,
+      "devices": [
+        "WARNING"
+      ],
+      "emotion": "FEAR",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "declares an immigration and asylum crisis in Europe"
+    },
+    {
+      "seg_id": 57,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "begins to say immigration was not discouraged despite cost (unfinished)"
+    },
+    {
+      "seg_id": 58,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "completes thought: 'discouraged' (continuation)"
+    },
+    {
+      "seg_id": 59,
+      "devices": [
+        "ACCUSATION",
+        "CONTRAST"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "says mass immigration was encouraged as 'enrichment' by cultural relativists"
+    },
+    {
+      "seg_id": 60,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "CONTRAST"
+      ],
+      "emotion": "FEAR",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "asks audience to look around Europe (except Budapest)"
+    },
+    {
+      "seg_id": 61,
+      "devices": [
+        "WARNING",
+        "ACCUSATION"
+      ],
+      "emotion": "FEAR",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "claims neighborhoods became 'no-go zones' endangering women"
+    },
+    {
+      "seg_id": 62,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "GRIEF",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "says Judeo-Christian values have disappeared"
+    },
+    {
+      "seg_id": 63,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "points to pro-terror flags and antisemitic shouting after Oct 7"
+    },
+    {
+      "seg_id": 64,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "DISBELIEF",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "introduces evidence/source (lead-in)"
+    },
+    {
+      "seg_id": 65,
+      "devices": [
+        "STATISTIC"
+      ],
+      "emotion": "DISBELIEF",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "SCIENCE_NUMBERS",
+      "invites_applause": true,
+      "note": "cites study: '67% of Arab world consider massacre legitimate' "
+    },
+    {
+      "seg_id": 66,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "GRIEF",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "notes 20 years since he lost personal freedom"
+    },
+    {
+      "seg_id": 67,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 0,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "temporal marker '20 years ago' "
+    },
+    {
+      "seg_id": 68,
+      "devices": [
+        "PERSONAL_TESTIMONY",
+        "WARNING"
+      ],
+      "emotion": "FEAR",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "states he fled in 2004 after being put on a death list by Islamic fanatics"
+    },
+    {
+      "seg_id": 69,
+      "devices": [
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "GRIEF",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "describes two decades under constant police protection"
+    },
+    {
+      "seg_id": 70,
+      "devices": [
+        "RHETORICAL_QUESTION"
+      ],
+      "emotion": "DISBELIEF",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "asks 'Why?' rhetorically"
+    },
+    {
+      "seg_id": 71,
+      "devices": [
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "gives reason: criticising (continues) "
+    },
+    {
+      "seg_id": 72,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "names target bluntly: 'Islam' (dramatic single-word delivery)"
+    },
+    {
+      "seg_id": 73,
+      "devices": [
+        "WARNING",
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "FEAR",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "says mullahs/imams issued fatwas to kill him"
+    },
+    {
+      "seg_id": 74,
+      "devices": [
+        "PUNCHLINE",
+        "CONTRAST"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "declares refusal to give in to totalitarianism"
+    },
+    {
+      "seg_id": 75,
+      "devices": [
+        "ANAPHORA",
+        "PUNCHLINE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "repeated 'We never' assertion against violence"
+    },
+    {
+      "seg_id": 76,
+      "devices": [
+        "ANAPHORA",
+        "PUNCHLINE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "repeats refusal to give in to death threats"
+    },
+    {
+      "seg_id": 77,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 3,
+      "addressee": "LEADERS",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "asserts freedom of speech is sacred"
+    },
+    {
+      "seg_id": 78,
+      "devices": [
+        "ANAPHORA",
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "emphatic repetition about not compromising with truth"
+    },
+    {
+      "seg_id": 79,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "one-word 'Never' for emphasis"
+    },
+    {
+      "seg_id": 80,
+      "devices": [
+        "ACCUSATION",
+        "PUNCHLINE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "claims many European nations are overrun by illegal immigrants"
+    },
+    {
+      "seg_id": 81,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "FEAR",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "adds 'More than we can handle' for emphasis"
+    },
+    {
+      "seg_id": 82,
+      "devices": [
+        "RHETORICAL_QUESTION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "asks rhetorically why this was allowed"
+    },
+    {
+      "seg_id": 83,
+      "devices": [
+        "RHETORICAL_QUESTION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "INACTION",
+      "invites_applause": true,
+      "note": "asks why it was not stopped"
+    },
+    {
+      "seg_id": 84,
+      "devices": [
+        "RHETORICAL_QUESTION",
+        "ACCUSATION"
+      ],
+      "emotion": "DISBELIEF",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "questions which voters supported such policy"
+    },
+    {
+      "seg_id": 85,
+      "devices": [
+        "RHETORICAL_QUESTION",
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "asks why politicians refused to do their duty (unfinished)"
+    },
+    {
+      "seg_id": 86,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "LEADERS",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "finishes thought: calls it 'this madness' "
+    },
+    {
+      "seg_id": 87,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "quotes Bill Buckley defining a conservative as someone who yells 'stop'"
+    },
+    {
+      "seg_id": 88,
+      "devices": [
+        "DIRECT_ADDRESS"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "introduces explanation for his party's success"
+    },
+    {
+      "seg_id": 89,
+      "devices": [
+        "ANAPHORA",
+        "PUNCHLINE",
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": true,
+      "note": "claims Party for Freedom had courage and repeatedly 'yelled stop' "
+    },
+    {
+      "seg_id": 90,
+      "devices": [
+        "ANAPHORA",
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "vows never to abandon beliefs"
+    },
+    {
+      "seg_id": 91,
+      "devices": [
+        "ACCUSATION",
+        "CONTRAST"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "LEADERS",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "refuses to follow other leaders who opened borders and harmed culture"
+    },
+    {
+      "seg_id": 92,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "asserts always defended people"
+    },
+    {
+      "seg_id": 93,
+      "devices": [
+        "ACCUSATION",
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "yelled stop to Brussels bureaucrats over federalism"
+    },
+    {
+      "seg_id": 94,
+      "devices": [
+        "ACCUSATION",
+        "PUNCHLINE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 3,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "claims they opposed 'wokeness' being imposed on people and children"
+    },
+    {
+      "seg_id": 95,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "begins repetition: 'We have always yelled stop to their open...' "
+    },
+    {
+      "seg_id": 96,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "completes phrase: 'border policies' "
+    },
+    {
+      "seg_id": 97,
+      "devices": [
+        "ANAPHORA",
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "says Dutch people were 'sick and tired' and cried 'enough is enough' "
+    },
+    {
+      "seg_id": 98,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "says voters said 'stop' at elections"
+    },
+    {
+      "seg_id": 99,
+      "devices": [
+        "ANAPHORA",
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "says voters flocked to the party"
+    },
+    {
+      "seg_id": 100,
+      "devices": [
+        "STATISTIC"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "SCIENCE_NUMBERS",
+      "invites_applause": true,
+      "note": "gives vote share: almost 25%, 2.5 million people"
+    },
+    {
+      "seg_id": 101,
+      "devices": [
+        "PUNCHLINE",
+        "CONTRAST"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "claims exclusive representation of voters ('we and we alone')"
+    },
+    {
+      "seg_id": 102,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "addresses 'brave conservatives' standing against history"
+    },
+    {
+      "seg_id": 103,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "urges conservatives: if you yell stop, millions will join to save children's future"
+    },
+    {
+      "seg_id": 104,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "calls audience to take courage"
+    },
+    {
+      "seg_id": 105,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "imperative: 'Continue the good fight' "
+    },
+    {
+      "seg_id": 106,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "imperative: 'Finish the course' "
+    },
+    {
+      "seg_id": 107,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "imperative: 'Keep the faith' "
+    },
+    {
+      "seg_id": 108,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "reminds audience they stand on shoulders of giants"
+    },
+    {
+      "seg_id": 109,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "calls them 'champions of the truth' "
+    },
+    {
+      "seg_id": 110,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "NONE",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "quotes George Washington on truth prevailing"
+    },
+    {
+      "seg_id": 111,
+      "devices": [
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "declares belief in the mission"
+    },
+    {
+      "seg_id": 112,
+      "devices": [
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "declares belief in the people"
+    },
+    {
+      "seg_id": 113,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "direct encouragement: 'I believe in you' "
+    },
+    {
+      "seg_id": 114,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "asserts strength in numbers 'strength of masses' "
+    },
+    {
+      "seg_id": 115,
+      "devices": [
+        "PUNCHLINE",
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "repeats 'who defend' and claims cultural conservatives are rising in Europe"
+    },
+    {
+      "seg_id": 116,
+      "devices": [
+        "WARNING",
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "NONE",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "promises to continue forcing a stop to illegal immigration"
+    },
+    {
+      "seg_id": 117,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "OTHER",
+      "invites_applause": true,
+      "note": "promises electoral gains if conservatives yell stop at right moment"
+    },
+    {
+      "seg_id": 118,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 1,
+      "addressee": "LEADERS",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": true,
+      "note": "closing thanks and well-wishing"
+    }
+  ],
+  "agreement": [
+    {
+      "seg_id": 4,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "PERSONAL_TESTIMONY:5/5|STATISTIC:4/5|PUNCHLINE:2/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 5,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 1,
+      "device_votes": "PERSONAL_TESTIMONY:3/5|NONE:2/5",
+      "device_agreement": 0.6
+    },
+    {
+      "seg_id": 6,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:3/5|ANAPHORA:1/5|PERSONAL_TESTIMONY:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 7,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 8,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:5/5|PERSONAL_TESTIMONY:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 9,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 10,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:2/5|CONTRAST:2/5|DIRECT_ADDRESS:1/5",
+      "device_agreement": 0.7
+    },
+    {
+      "seg_id": 11,
+      "n_runs": 5,
+      "applause_vote": 0.8,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PERSONAL_TESTIMONY:5/5|CONTRAST:3/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 12,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PERSONAL_TESTIMONY:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 13,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:5/5|ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 14,
+      "n_runs": 5,
+      "applause_vote": 0.8,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:4/5|PERSONAL_TESTIMONY:3/5|CONTRAST:2/5|PUNCHLINE:1/5|LIST_OF_THREE:1/5",
+      "device_agreement": 0.72
+    },
+    {
+      "seg_id": 15,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:3/5|STATISTIC:3/5|PERSONAL_TESTIMONY:2/5|NONE:1/5",
+      "device_agreement": 0.6
+    },
+    {
+      "seg_id": 16,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:4/5|ANAPHORA:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 17,
+      "n_runs": 5,
+      "applause_vote": 0.2,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "CONTRAST:3/5|NONE:2/5",
+      "device_agreement": 0.6
+    },
+    {
+      "seg_id": 18,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 1,
+      "device_votes": "CONTRAST:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 19,
+      "n_runs": 5,
+      "applause_vote": 0.2,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 1,
+      "device_votes": "CONTRAST:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 20,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "WARNING:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 21,
+      "n_runs": 5,
+      "applause_vote": 0.8,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/5|ANAPHORA:1/5|NONE:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 22,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:3/5|NONE:2/5",
+      "device_agreement": 0.6
+    },
+    {
+      "seg_id": 23,
+      "n_runs": 5,
+      "applause_vote": 0.2,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/5|PUNCHLINE:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 24,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/5|NONE:1/5|ANAPHORA:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 25,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 26,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "LIST_OF_THREE:5/5|DIRECT_ADDRESS:5/5|PUNCHLINE:2/5",
+      "device_agreement": 0.867
+    },
+    {
+      "seg_id": 27,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PERSONAL_TESTIMONY:3/5|NONE:1/5|ANAPHORA:1/5",
+      "device_agreement": 0.7
+    },
+    {
+      "seg_id": 28,
+      "n_runs": 5,
+      "applause_vote": 0.8,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PERSONAL_TESTIMONY:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 29,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "PERSONAL_TESTIMONY:3/5|PUNCHLINE:2/5",
+      "device_agreement": 0.6
+    },
+    {
+      "seg_id": 30,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 0,
+      "device_votes": "NONE:3/5|PERSONAL_TESTIMONY:1/5|PUNCHLINE:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 31,
+      "n_runs": 5,
+      "applause_vote": 0.6,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 0,
+      "device_votes": "WARNING:5/5|CONTRAST:3/5|DIRECT_ADDRESS:2/5|PERSONAL_TESTIMONY:1/5|LIST_OF_THREE:1/5|ACCUSATION:1/5",
+      "device_agreement": 0.767
+    },
+    {
+      "seg_id": 32,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5|LIST_OF_THREE:2/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 33,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 34,
+      "n_runs": 5,
+      "applause_vote": 0.2,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:5/5|ACCUSATION:4/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 35,
+      "n_runs": 5,
+      "applause_vote": 0.2,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:5/5|ACCUSATION:3/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 36,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/5|ANAPHORA:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 37,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 38,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 39,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 40,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 41,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 42,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 43,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 44,
+      "n_runs": 5,
+      "applause_vote": 0.6,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 45,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5|CONTRAST:4/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 46,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "WARNING:4/5|PUZZLE_SOLUTION:2/5|ANAPHORA:1/5",
+      "device_agreement": 0.733
+    },
+    {
+      "seg_id": 47,
+      "n_runs": 5,
+      "applause_vote": 0.8,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "WARNING:4/5|PUNCHLINE:4/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 48,
+      "n_runs": 5,
+      "applause_vote": 0.2,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "STATISTIC:5/5|WARNING:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 49,
+      "n_runs": 5,
+      "applause_vote": 0.2,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "STATISTIC:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 50,
+      "n_runs": 5,
+      "applause_vote": 0.8,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "STATISTIC:5/5|WARNING:1/5|ACCUSATION:1/5",
+      "device_agreement": 0.867
+    },
+    {
+      "seg_id": 51,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5|CONTRAST:3/5|STATISTIC:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 52,
+      "n_runs": 5,
+      "applause_vote": 0.2,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "STATISTIC:4/5|NONE:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 53,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 2,
+      "device_votes": "CONTRAST:4/5|NONE:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 54,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 55,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5|STATISTIC:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 56,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "WARNING:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 57,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "CONTRAST:4/5|ACCUSATION:2/5",
+      "device_agreement": 0.7
+    },
+    {
+      "seg_id": 58,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:2/5|CONTRAST:2/5|PUNCHLINE:1/5",
+      "device_agreement": 0.7
+    },
+    {
+      "seg_id": 59,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5|CONTRAST:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 60,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:5/5|CONTRAST:3/5|ANAPHORA:2/5",
+      "device_agreement": 0.733
+    },
+    {
+      "seg_id": 61,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "WARNING:5/5|ACCUSATION:4/5|PUNCHLINE:1/5",
+      "device_agreement": 0.867
+    },
+    {
+      "seg_id": 62,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5|CONTRAST:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 63,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5|DIRECT_ADDRESS:4/5|WARNING:1/5",
+      "device_agreement": 0.867
+    },
+    {
+      "seg_id": 64,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 2,
+      "device_votes": "NONE:4/5|ANAPHORA:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 65,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "STATISTIC:5/5|ACCUSATION:2/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 66,
+      "n_runs": 5,
+      "applause_vote": 0.2,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PERSONAL_TESTIMONY:5/5|DIRECT_ADDRESS:4/5|CONTRAST:1/5|STATISTIC:1/5",
+      "device_agreement": 0.85
+    },
+    {
+      "seg_id": 67,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 3,
+      "device_votes": "NONE:3/5|PERSONAL_TESTIMONY:2/5",
+      "device_agreement": 0.6
+    },
+    {
+      "seg_id": 68,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PERSONAL_TESTIMONY:5/5|WARNING:3/5|ACCUSATION:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 69,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PERSONAL_TESTIMONY:5/5|LIST_OF_THREE:2/5|STATISTIC:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 70,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 0,
+      "device_votes": "RHETORICAL_QUESTION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 71,
+      "n_runs": 5,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 1,
+      "device_votes": "PERSONAL_TESTIMONY:4/5|NONE:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 72,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/5|PERSONAL_TESTIMONY:2/5",
+      "device_agreement": 0.7
+    },
+    {
+      "seg_id": 73,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PERSONAL_TESTIMONY:5/5|WARNING:3/5|ACCUSATION:2/5",
+      "device_agreement": 0.733
+    },
+    {
+      "seg_id": 74,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/5|CONTRAST:3/5",
+      "device_agreement": 0.7
+    },
+    {
+      "seg_id": 75,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:5/5|PUNCHLINE:4/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 76,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:5/5|PUNCHLINE:3/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 77,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 78,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:5/5|PUNCHLINE:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 79,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 80,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5|PUNCHLINE:3/5|WARNING:2/5",
+      "device_agreement": 0.733
+    },
+    {
+      "seg_id": 81,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5|WARNING:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 82,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 1,
+      "device_votes": "RHETORICAL_QUESTION:5/5|ACCUSATION:2/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 83,
+      "n_runs": 5,
+      "applause_vote": 0.6,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "RHETORICAL_QUESTION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 84,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "RHETORICAL_QUESTION:5/5|ACCUSATION:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 85,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "RHETORICAL_QUESTION:5/5|ACCUSATION:4/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 86,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5|ACCUSATION:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 87,
+      "n_runs": 5,
+      "applause_vote": 0.8,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:4/5|PUNCHLINE:3/5|NONE:2/5",
+      "device_agreement": 0.7
+    },
+    {
+      "seg_id": 88,
+      "n_runs": 5,
+      "applause_vote": 0.2,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:5/5|PUNCHLINE:2/5|ANAPHORA:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 89,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:5/5|PUNCHLINE:3/5|PERSONAL_TESTIMONY:3/5|CONTRAST:1/5",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 90,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:5/5|PUNCHLINE:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 91,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:5/5|CONTRAST:3/5|WARNING:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 92,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:3/5|ANAPHORA:1/5|PERSONAL_TESTIMONY:1/5",
+      "device_agreement": 0.733
+    },
+    {
+      "seg_id": 93,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 1,
+      "device_votes": "ACCUSATION:4/5|PUNCHLINE:3/5|DIRECT_ADDRESS:1/5|PERSONAL_TESTIMONY:1/5",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 94,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ACCUSATION:5/5|PUNCHLINE:3/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 95,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:5/5|ACCUSATION:2/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 96,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:5/5|ACCUSATION:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 97,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5|ANAPHORA:3/5|LIST_OF_THREE:2/5",
+      "device_agreement": 0.733
+    },
+    {
+      "seg_id": 98,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 99,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:5/5|PUNCHLINE:5/5",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 100,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 1,
+      "device_votes": "STATISTIC:5/5|PUNCHLINE:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 101,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5|CONTRAST:3/5|ANAPHORA:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 102,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:5/5|PUNCHLINE:5/5|ANAPHORA:1/5",
+      "device_agreement": 0.933
+    },
+    {
+      "seg_id": 103,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:3/5|DIRECT_ADDRESS:2/5|WARNING:1/5|LIST_OF_THREE:1/5",
+      "device_agreement": 0.7
+    },
+    {
+      "seg_id": 104,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:5/5|PUNCHLINE:4/5|ANAPHORA:1/5",
+      "device_agreement": 0.867
+    },
+    {
+      "seg_id": 105,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5|DIRECT_ADDRESS:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 106,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5|DIRECT_ADDRESS:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 107,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5|DIRECT_ADDRESS:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 108,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.8,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/5|DIRECT_ADDRESS:2/5|PERSONAL_TESTIMONY:1/5",
+      "device_agreement": 0.733
+    },
+    {
+      "seg_id": 109,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5|DIRECT_ADDRESS:2/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 110,
+      "n_runs": 5,
+      "applause_vote": 0.4,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/5|PUNCHLINE:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 111,
+      "n_runs": 5,
+      "applause_vote": 0.8,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 1,
+      "device_votes": "PERSONAL_TESTIMONY:5/5|PUNCHLINE:2/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 112,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PERSONAL_TESTIMONY:5/5|PUNCHLINE:2/5|ANAPHORA:1/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 113,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:5/5|PERSONAL_TESTIMONY:3/5|PUNCHLINE:2/5|ANAPHORA:1/5",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 114,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5|DIRECT_ADDRESS:1/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 115,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5|ANAPHORA:3/5",
+      "device_agreement": 0.8
+    },
+    {
+      "seg_id": 116,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "WARNING:5/5|PUNCHLINE:4/5",
+      "device_agreement": 0.9
+    },
+    {
+      "seg_id": 117,
+      "n_runs": 5,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.6,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:5/5|CONTRAST:1/5|DIRECT_ADDRESS:1/5|ANAPHORA:1/5",
+      "device_agreement": 0.85
+    },
+    {
+      "seg_id": 118,
+      "n_runs": 5,
+      "applause_vote": 0.8,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:2/5|PUNCHLINE:2/5|NONE:2/5",
+      "device_agreement": 0.6
+    }
+  ]
+}

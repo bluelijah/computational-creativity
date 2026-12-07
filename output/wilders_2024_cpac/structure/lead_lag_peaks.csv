@@ -1,0 +1,8 @@
+a,b,peak_lag_s,peak_r,at_window_edge
+applause_vote,applause_prob,-6.0,-0.071,True
+intensity,applause_prob,-4.8,-0.094,False
+intensity,loudness_db,-1.1,0.031,False
+loudness_db,applause_prob,-0.8,-0.032,False
+loudness_db,pause,0.0,-0.798,False
+pause,applause_prob,0.8,-0.122,False
+pitch_hz,applause_prob,1.1,0.223,False

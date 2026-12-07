@@ -1,0 +1,252 @@
+group,start,end,duration_s,n_words,text,seg_ids,pause_after_s,mean_loudness_rel_db,mean_pitch_rel_st,has_contour,gesture
+0,0.338,1.799,1.461,4,"Dear friends of CPAC,",0,0.66,1.397,1.067,True,1
+1,2.459,4.001,1.542,3,"dear American conservatives,",0,1.701,-5.523,-3.098,True,1
+2,5.702,8.123,2.421,7,I was supposed to fly from Italy,0,0.801,-3.544,-1.992,True,5
+3,8.924,10.185,1.261,4,only a few hours,0,0.42,0.441,-0.884,True,1
+4,10.605,11.746,1.141,3,after that Russia,0,0.7,-6.217,-5.801,True,0
+5,12.446,14.348,1.902,3,started bombing Ukraine.,0,1.02,-5.734,-6.889,True,1
+6,15.368,16.429,1.061,4,And I must confess,1,0.78,-3.384,1.537,True,0
+7,17.209,19.591,2.382,6,that I had mixed feelings about,1,0.32,-3.236,-3.061,True,4
+8,19.911,20.732,0.821,3,whether to leave,1,0.74,-5.235,-4.251,True,2
+9,21.472,22.113,0.641,3,or give up,1,0.4,-4.655,-5.803,True,2
+10,22.513,23.814,1.301,5,being here with you all,1,0.48,-3.815,-9.31,True,1
+11,24.294,24.995,0.701,2,at CPAC.,1,1.181,-13.1,2.15,True,0
+12,26.176,28.137,1.961,8,"In the end, I decided to be here.",2,1.01,-0.491,0.576,True,5
+13,29.147,29.607,0.46,1,Because,3,0.36,0.778,-0.677,True,0
+14,29.967,31.028,1.061,3,faced with this,3,0.68,-5.091,-0.267,True,1
+15,31.708,33.369,1.661,2,"unacceptable attack,",3,1.021,-8.692,-5.096,True,5
+16,34.39,37.171,2.781,8,being here is the best way to clarify,3,0.72,0.078,0.264,True,1
+17,37.891,38.912,1.021,3,where we stand,3,0.58,-0.909,-0.384,True,0
+18,39.492,40.493,1.001,3,on this conflict.,3,1.861,-7.29,-5.311,True,1
+19,42.354,45.275,2.921,7,We are on the side of international,4,0.32,5.106,3.08,True,1
+20,45.595,45.976,0.381,1,law.,4,0.9,5.402,1.647,True,0
+21,46.876,48.677,1.801,6,We are on the side of,5,0.46,3.277,2.123,True,1
+22,49.137,49.718,0.581,1,freedom.,5,0.76,0.402,,False,-1
+23,50.478,51.118,0.64,2,"And indeed,",6,0.661,-2.228,-6.09,True,0
+24,51.779,54.34,2.561,9,we are on the side of a proud nation,6,0.443,2.009,-1.154,True,3
+25,54.783,56.424,1.641,5,that is teaching the world,7,0.36,1.758,-0.43,True,2
+26,56.784,59.045,2.261,7,what it means to fight for freedom.,7,5.403,-4.567,-4.931,True,0
+27,64.448,65.129,0.681,2,"Of course,",8,1.541,2.297,3.308,True,1
+28,66.67,68.511,1.841,6,"as many of you will agree,",8,1.32,-1.299,-1.717,True,5
+29,69.831,72.453,2.622,8,no one gets it out of my head,8,0.82,2.629,-1.24,True,1
+30,73.273,78.816,5.543,10,"that without the outrageous withdrawal of troops from Kabul yesterday,",8,0.58,-3.001,-2.368,True,3
+31,79.396,83.058,3.662,10,we would have never seen the tragic siege of Kiev,8,0.481,-2.841,-1.14,True,1
+32,83.539,83.979,0.44,1,today.,8,1.236,-1.223,-2.642,True,0
+33,85.215,86.096,0.881,2,"And certainly,",9,1.161,2.205,3.214,True,2
+34,87.257,90.579,3.322,8,no one would be preparing to see Taiwan,9,0.48,0.933,-0.326,True,5
+35,91.059,91.74,0.681,1,occupied,9,0.32,-4.166,-6.231,True,1
+36,92.06,92.68,0.62,1,tomorrow.,9,1.241,-5.135,-6.655,True,0
+37,93.921,95.262,1.341,4,"For in foreign policy,",10,0.841,-1.459,0.748,True,0
+38,96.103,98.925,2.822,7,when it comes to defending strategic interests,10,0.32,-6.552,-3.153,True,3
+39,99.245,100.186,0.941,3,"and core values,",10,0.94,-4.439,-5.289,True,0
+40,101.126,102.587,1.461,4,a display of weakness,10,0.381,-6.372,-1.441,True,2
+41,102.968,103.988,1.02,4,is not an option.,10,1.301,-9.133,-7.341,True,4
+42,105.289,107.291,2.002,6,"The ancient Romans used to say,",11,0.94,-3.879,-0.922,True,1
+43,108.231,109.312,1.081,3,si vis pacem,11,0.34,-4.942,-3.696,True,5
+44,109.652,110.453,0.801,1,"parabellum,",11,0.86,-2.082,-4.867,True,0
+45,111.313,111.894,0.581,3,if you want,11,0.38,-2.603,-1.264,True,2
+46,112.274,112.654,0.38,1,"peace,",11,0.841,-6.757,-1.76,True,0
+47,113.495,114.676,1.181,3,prepare for war.,11,1.507,-2.563,-5.252,True,0
+48,116.183,116.603,0.42,1,"Still,",12,0.781,-5.037,1.859,True,0
+49,117.384,119.746,2.362,8,we will have time to talk about mistakes.,12,1.241,-1.179,-0.609,True,5
+50,120.987,121.447,0.46,1,Today,13,0.501,-2.001,-2.469,True,2
+51,121.948,123.629,1.681,6,is the time to be united,13,0.32,-4.571,-5.789,True,0
+52,123.949,125.21,1.261,4,and take a stand.,13,0.961,-8.752,-5.946,True,0
+53,126.171,127.992,1.821,5,And we very well know,14,0.501,0.477,-1.54,True,0
+54,128.493,128.673,0.18,1,that,14,0.32,-3.183,-4.762,True,0
+55,128.993,129.774,0.781,2,our side,14,0.44,0.483,1.082,True,0
+56,130.214,131.095,0.881,3,is the Western,14,2.142,-7.679,-5.535,True,1
+57,133.237,133.757,0.52,1,world.,14,2.382,-0.147,-0.826,True,0
+58,136.139,136.819,0.68,2,"Dear friends,",15,1.241,-0.581,2.804,True,0
+59,138.06,140.362,2.302,10,this is the second time I stand on this stage.,15,1.574,-8.605,-5.581,True,5
+60,141.936,147.3,5.364,18,The first time I was invited here as the leader of a small but proud Italian conservative party.,16,1.181,-4.639,-4.44,True,1
+61,148.481,149.722,1.241,4,Today I address you,17,0.821,-1.813,-2.023,True,0
+62,150.543,153.806,3.263,7,as the president of the European Conservatives,17,0.38,-5.509,-1.825,True,1
+63,154.186,154.566,0.38,1,Party.,17,1.141,-1.917,-5.263,True,0
+64,155.707,157.368,1.661,5,A party that brings together,18,1.682,3.172,1.094,True,0
+65,159.05,159.29,0.24,1,44,18,0.58,-0.497,3.798,True,1
+66,159.87,163.894,4.024,12,"patriotic and conservative parties in Europe and the rest of the world,",18,0.98,-1.637,0.012,True,1
+67,164.874,167.176,2.302,5,including the American Republican Party.,18,1.001,-5.9,-2.461,True,1
+68,168.177,169.058,0.881,4,And I address you,19,0.92,1.441,4.569,True,1
+69,169.978,172.039,2.061,6,"as the leader of Fratelli d'Italia,",20,0.861,-1.577,0.188,True,1
+70,172.9,179.183,6.283,11,which since then has grown to be the main Italian center-right,20,1.542,-5.789,-0.733,True,1
+71,180.725,181.245,0.52,1,party.,20,1.661,1.793,,False,-1
+72,182.906,185.447,2.541,6,"And according to many recent polls,",21,1.741,2.23,2.79,True,0
+73,187.188,187.528,0.34,1,even,21,0.641,4.288,3.812,True,0
+74,188.169,189.069,0.9,2,the largest,21,0.38,1.386,1.596,True,0
+75,189.449,190.03,0.581,1,party,21,0.32,-1.422,-1.932,True,0
+76,190.35,191.19,0.84,3,in the country.,21,4.063,-6.254,-1.472,True,0
+77,195.253,196.233,0.98,4,I say this not,22,0.301,1.951,3.09,True,1
+78,196.534,198.935,2.401,8,because I am proud of what we achieved.,22,1.154,-2.433,-2.622,True,1
+79,200.089,200.85,0.761,3,I say this,23,0.881,-1.039,4.688,True,1
+80,201.731,202.893,1.162,3,because it shows,23,0.781,0.785,3.454,True,0
+81,203.674,205.276,1.602,5,that the truth of our,23,0.52,-0.658,1.581,True,0
+82,205.796,206.297,0.501,1,ideas,23,0.901,-0.95,0.122,True,0
+83,207.198,208.259,1.061,2,is ultimately,23,0.481,-0.205,2.099,True,0
+84,208.74,210.602,1.862,5,what people are looking for.,23,1.722,-3.31,-1.091,True,0
+85,212.324,213.726,1.402,7,We live in a time in which,24,1.382,3.366,2.587,True,5
+86,215.108,217.531,2.423,7,everything we stand for is under attack.,24,1.316,-1.041,0.694,True,1
+87,218.847,221.249,2.402,6,Our individual freedom is under attack.,25,0.64,1.183,2.71,True,5
+88,221.889,231.856,9.967,31,Our rights are under attack. The sovereignty of our nation is under attack. The prosperity and well-being of our family is under attack. The education of our children is under attack.,26|27|28|29,0.34,0.774,2.139,True,0
+89,232.196,233.136,0.94,4,"In front of this,",30,0.581,-1.122,3.517,True,0
+90,233.717,234.978,1.261,2,people understand,30,0.38,0.583,2.098,True,1
+91,235.358,236.418,1.06,4,"that in this age,",30,0.341,-1.79,1.511,True,2
+92,236.759,238.98,2.221,6,the only way of being rebels,30,0.38,1.411,-0.298,True,3
+93,239.36,241.382,2.022,6,is to preserve what we are.,30,0.4,-0.271,-0.159,True,1
+94,241.782,245.424,3.642,10,The only way of being rebels is to be conservatives.,31,6.388,-2.127,1.164,True,1
+95,251.812,253.513,1.701,7,We are going to say it loud.,32,1.341,1.192,2.825,True,5
+96,254.854,258.477,3.623,13,We are not going to care about the labels they stick upon us.,33,1.221,-0.901,0.66,True,5
+97,259.698,260.719,1.021,4,We are fed up,34,0.38,1.299,4.258,True,0
+98,261.099,261.84,0.741,3,of a left,34,0.58,1.191,1.736,True,2
+99,262.42,264.562,2.142,5,that presumes to lecture us.,34,0.8,-1.931,2.601,True,0
+100,265.362,267.462,2.1,7,"Even on what the right should be,",35,0.301,0.768,2.676,True,1
+101,267.763,268.683,0.92,4,"what it should do,",35,0.32,-0.962,3.377,True,0
+102,269.003,272.984,3.981,11,"how it should behave, and even how it should define itself,",35,0.4,-1.029,3.506,True,0
+103,273.384,275.524,2.14,7,the left would do better to try,35,0.941,-1.809,0.523,True,0
+104,276.465,277.565,1.1,2,recovering its,35,0.3,-2.123,0.582,True,1
+105,277.865,278.985,1.12,2,own identity.,35,0.54,-1.823,-2.644,True,1
+106,279.525,280.485,0.96,4,We on the right,36,0.38,5.96,3.13,True,1
+107,280.865,281.986,1.121,2,know exactly,36,0.36,0.572,2.758,True,0
+108,282.346,284.406,2.06,8,who we are and what we stand for.,36,6.342,3.452,2.241,True,1
+109,290.748,292.628,1.88,7,It's the same all over the world.,37,1.772,3.769,0.784,True,5
+110,294.4,295.921,1.521,7,It's the same all over the world.,38,0.73,2.207,0.808,True,1
+111,296.651,298.302,1.651,2,So-called progressives,39,0.74,-4.795,0.954,True,0
+112,299.042,302.003,2.961,10,use the power and the arrogance of their mainstream media,39,0.481,0.368,-0.383,True,2
+113,302.484,305.625,3.141,7,"to force their political opponents to change,",39,0.32,-2.79,-0.106,True,1
+114,305.945,308.606,2.661,7,to be allowed into their inner circles.,39,0.821,-1.175,-1.873,True,2
+115,309.427,310.027,0.6,2,Except that,40,0.76,-5.773,-2.962,True,2
+116,310.787,311.988,1.201,3,once right-wing men,40,0.42,-4.265,-1.943,True,1
+117,312.408,313.808,1.4,4,and women are admitted,40,0.741,-4.231,-3.437,True,0
+118,314.549,315.789,1.24,3,into progressive inner,40,0.761,-8.333,-5.37,True,0
+119,316.55,317.21,0.66,1,"circles,",40,0.54,-26.934,-2.011,True,0
+120,317.75,319.511,1.761,6,they will have changed so much,40,0.6,-2.999,-0.741,True,0
+121,320.111,321.612,1.501,3,that conservative people,40,0.48,-4.82,-0.178,True,2
+122,322.092,324.053,1.961,5,will no longer recognize them,40,0.578,0.894,-0.81,True,0
+123,324.631,326.552,1.921,5,and will stop supporting them.,41,1.001,-4.736,-3.115,True,1
+124,327.553,329.294,1.741,6,And that's exactly what they want.,42,1.541,-6.143,-0.693,True,4
+125,330.835,331.736,0.901,3,A right wing,43,0.3,-4.497,-3.737,True,0
+126,332.036,332.576,0.54,3,on a leash.,43,1.401,-6.814,-5.454,True,0
+127,333.977,334.778,0.801,1,Irrelevant,44,0.96,-4.087,-3.804,True,0
+128,335.738,336.419,0.681,2,and trained,44,0.78,-4.986,-5.511,True,4
+129,337.199,338.02,0.821,3,as a monkey.,44,1.0,-7.2,-5.159,True,0
+130,339.02,339.941,0.921,4,But you know what?,45,0.68,2.736,0.771,True,5
+131,340.621,341.862,1.241,3,We're not monkeys.,46,0.961,0.68,4.69,True,2
+132,342.823,343.903,1.08,4,We are not even,47,0.341,3.205,6.609,True,0
+133,344.244,345.004,0.76,1,rhinos.,47,1.741,5.216,7.241,True,0
+134,346.745,348.747,2.002,7,We won't be part of their zoo.,48,6.19,5.969,6.473,True,0
+135,354.937,358.7,3.763,9,We will not be part of their inner circles,49,0.6,4.216,4.799,True,0
+136,359.3,362.302,3.002,6,because we prefer the public squares.,49,0.921,1.172,4.215,True,0
+137,363.223,366.205,2.982,9,And we will not be part of their mainstream,50,0.48,1.75,3.455,True,0
+138,366.685,369.627,2.942,9,because we are on the side of the people.,50,1.701,0.525,-2.075,True,1
+139,371.328,372.629,1.301,3,You in America,51,0.441,5.568,3.636,True,1
+140,373.07,374.19,1.12,4,and us in Europe,51,0.501,-0.682,0.816,True,2
+141,374.691,375.431,0.74,3,and our friends,51,0.321,-3.507,-2.25,True,0
+142,375.752,376.892,1.14,3,"on other continents,",51,0.841,-9.717,-3.741,True,2
+143,377.733,378.654,0.921,3,we are proud,51,0.48,-1.026,-0.284,True,1
+144,379.134,380.195,1.061,3,"of our identities,",51,0.72,-7.128,-7.949,True,0
+145,380.915,381.996,1.081,5,"of what we stand for,",51,1.021,-10.746,-7.416,True,1
+146,383.017,383.437,0.42,3,and we know,51,0.861,0.715,-0.844,True,0
+147,384.298,386.619,2.321,5,"that our adversaries operating globally,",52,0.62,-2.768,-3.692,True,1
+148,387.239,387.96,0.721,3,applying the same,52,0.87,-5.687,-2.821,True,0
+149,388.83,389.42,0.59,1,tactics,52,0.44,-15.369,-3.45,True,0
+150,389.86,391.121,1.261,4,and the same ideology,52,0.48,-5.347,-5.901,True,2
+151,391.601,393.642,2.041,4,to destroy our identities,52,0.54,-5.722,-5.402,True,0
+152,394.182,394.462,0.28,1,and,52,0.42,-1.619,-7.287,True,0
+153,394.882,395.423,0.541,1,what,52,1.14,-6.351,-5.261,True,1
+154,396.563,398.004,1.441,6,makes us who we really are.,52,1.66,-3.556,-6.961,True,0
+155,399.664,405.127,5.463,13,I see unbelievable things happening on the border between United States and Mexico.,53,1.02,-4.098,-2.704,True,1
+156,406.147,408.208,2.061,7,"And I think of our own Sicily,",54,1.2,-0.453,3.583,True,0
+157,409.408,413.25,3.842,8,thousands of migrants allowed to enter without permission.,54,1.007,0.758,0.248,True,0
+158,414.257,418.699,4.442,12,"who end up crowding out the slums of our towns and cities,",55,0.66,0.117,1.492,True,1
+159,419.359,421.16,1.801,3,undercutting the salaries,55,0.4,0.073,2.348,True,0
+160,421.56,423.001,1.441,4,"of our own workers,",55,0.48,3.185,2.113,True,2
+161,423.481,426.602,3.121,7,and in many instances engaging in crime.,55,0.581,-1.934,2.867,True,0
+162,427.183,429.624,2.441,7,Will we surrender in front of this?,56,0.62,1.623,5.07,True,1
+163,430.244,431.224,0.98,3,"No, we won't.",57,0.621,3.933,1.653,True,0
+164,431.845,434.526,2.681,6,"We will fight it, standing tall.",58,1.86,2.994,3.948,True,1
+165,436.386,438.387,2.001,5,"I see cancel culture fanatics,",59,0.46,-0.759,4.922,True,1
+166,438.847,442.269,3.422,11,"not only in the street violence, but also in our institutions.",59,0.788,-4.628,-1.999,True,1
+167,443.057,444.438,1.381,3,"tearing down statues,",60,0.401,-0.521,-0.837,True,3
+168,444.839,446.6,1.761,5,"tampering with books and comics,",60,0.34,-3.646,-0.744,True,0
+169,446.94,447.561,0.621,1,changing,60,0.36,-1.614,0.218,True,0
+170,447.921,448.321,0.4,1,street,60,1.862,-7.266,1.019,True,0
+171,450.183,450.703,0.52,1,"names,",60,0.881,2.872,-1.093,True,0
+172,451.584,452.365,0.781,2,accusing of,60,0.42,-0.614,0.561,True,5
+173,452.785,453.185,0.4,1,"guilt,",60,0.481,-1.287,,False,-1
+174,453.666,454.907,1.241,3,a shared history,60,0.46,-3.084,3.681,True,2
+175,455.367,457.229,1.862,6,that they would like to rewrite.,60,0.66,-1.286,-0.836,True,0
+176,457.889,460.211,2.322,7,We will surrender in front of this.,61,0.581,0.749,4.514,True,1
+177,460.792,461.813,1.021,3,"No, we won't.",62,0.52,5.749,4.282,True,0
+178,462.333,463.274,0.941,3,We'll fight it,63,0.34,2.996,5.426,True,2
+179,463.614,463.994,0.38,1,head,63,0.541,5.925,5.042,True,0
+180,464.535,464.695,0.16,1,on.,63,4.223,1.572,,False,-1
+181,468.918,470.74,1.822,5,I see the woke ideology.,64,1.142,3.734,4.87,True,1
+182,471.882,473.843,1.961,3,destroying the foundations,65,0.721,-0.737,-0.084,True,3
+183,474.564,475.825,1.261,4,"of the natural family,",65,0.92,-1.053,-1.167,True,0
+184,476.745,477.806,1.061,2,"attacking life,",65,0.54,1.844,-0.496,True,0
+185,478.346,479.687,1.341,2,"insulting religion,",65,0.4,0.088,-0.261,True,0
+186,480.087,481.108,1.021,2,"changing words,",65,0.52,2.909,0.584,True,0
+187,481.628,482.929,1.301,3,and even imposing,65,0.541,-0.294,1.696,True,0
+188,483.47,484.81,1.34,3,new graphic signs.,65,1.121,-2.476,-0.736,True,1
+189,485.931,487.032,1.101,5,"Only a few months ago,",66,0.961,-0.003,0.754,True,1
+190,487.993,488.493,0.5,1,European,66,0.4,0.935,0.983,True,1
+191,488.893,490.134,1.241,2,Union bureaucrats,66,0.7,-3.522,-1.96,True,2
+192,490.834,493.956,3.122,7,wrote a document hundreds of pages long,66,0.861,-4.612,-0.564,True,1
+193,494.817,495.638,0.821,2,telling us,66,0.64,3.498,3.061,True,1
+194,496.278,498.62,2.342,6,"that in order to be inclusive,",66,0.6,-3.031,2.173,True,0
+195,499.22,500.821,1.601,4,we had to exclude,66,0.574,-2.877,2.061,True,0
+196,501.395,503.236,1.841,4,all references to Christmas.,67,1.22,-3.888,-0.16,True,0
+197,504.456,505.137,0.681,1,"Jesus,",68,0.72,-2.328,4.944,True,0
+198,505.857,506.497,0.64,1,"Mary,",68,0.661,4.056,1.455,True,0
+199,507.158,508.979,1.821,4,and all Christian names,68,0.46,1.81,4.707,True,0
+200,509.439,510.939,1.5,4,were to be removed,68,0.441,-0.007,2.505,True,0
+201,511.38,513.801,2.421,4,from all official communication.,68,0.7,-1.993,0.805,True,0
+202,514.501,517.042,2.541,7,Will we surrender in front of this?,69,0.861,2.096,4.6,True,1
+203,517.903,518.363,0.46,1,"No,",70,0.56,8.587,5.529,True,0
+204,518.923,520.064,1.141,3,we will not.,70,0.36,6.645,3.931,True,0
+205,520.424,521.945,1.521,4,We will fight it.,71,0.48,4.277,4.583,True,0
+206,522.425,524.866,2.441,6,We will fight it standing tall.,72,6.682,2.162,2.786,True,1
+207,531.548,532.248,0.7,3,Each of us,73,1.001,2.155,-1.586,True,5
+208,533.249,535.95,2.701,10,has a role to play in defending all these things.,73,0.941,-6.899,-8.642,True,5
+209,536.891,537.591,0.7,4,And the good news,74,0.961,-7.236,-4.669,True,0
+210,538.552,540.112,1.56,6,"is that here, as in Europe,",74,0.921,-9.926,-6.301,True,1
+211,541.033,542.373,1.34,4,more and more people,74,0.601,-7.564,-4.585,True,0
+212,542.974,544.174,1.2,4,are choosing to react.,74,1.161,-12.851,-8.013,True,0
+213,545.335,546.335,1.0,3,They are reacting,75,0.561,-5.58,-5.327,True,1
+214,546.896,548.497,1.601,4,"against their Chinese model,",75,0.72,-6.067,-6.113,True,1
+215,549.217,550.978,1.761,5,"against their fake news media,",75,0.64,-7.505,-6.384,True,0
+216,551.618,555.0,3.382,5,against their politically correct dictatorship.,75,1.841,-9.763,-5.844,True,1
+217,556.841,557.921,1.08,3,The true Europe,76,0.4,1.489,2.594,True,2
+218,558.321,559.282,0.961,4,will not give up,76,1.228,-1.707,-2.309,True,0
+219,560.51,561.671,1.161,3,The true America,77,0.52,-0.621,1.887,True,2
+220,562.191,563.172,0.981,4,will not give up.,77,1.081,-0.368,-2.132,True,0
+221,564.253,568.337,4.084,8,"We will be awakening many more like ourselves,",78,0.98,3.779,0.182,True,1
+222,569.317,569.958,0.641,3,and there will,78,0.3,3.724,0.138,True,1
+223,570.258,572.3,2.042,5,always be more of us.,78,1.141,1.742,1.543,True,1
+224,573.441,576.703,3.262,9,"They will try to take everything away from us,",79,0.801,0.254,0.638,True,5
+225,577.504,579.125,1.621,5,but they can't take away,79,0.501,-2.329,-1.763,True,0
+226,579.626,580.406,0.78,3,who we are.,79,1.021,-0.746,-2.848,True,1
+227,581.427,582.428,1.001,4,And you know what?,80,1.141,0.28,0.364,True,2
+228,583.569,585.19,1.621,4,"Cherishing who we are,",81,0.901,0.889,1.852,True,0
+229,586.091,588.053,1.962,5,"knowing what we stand for,",81,1.055,-2.193,0.929,True,1
+230,589.108,592.09,2.982,8,is all we need to face this challenge.,82,1.661,-6.725,-0.857,True,1
+231,593.751,596.172,2.421,7,"Do not fear the truth, my friends.",83,1.221,-14.765,-4.678,True,5
+232,597.393,599.634,2.241,5,As a great conservative author,84,0.62,-11.965,-4.062,True,1
+233,600.254,600.574,0.32,1,like,84,0.481,-4.683,-6.429,True,0
+234,601.055,602.916,1.861,3,"Gilbert Chesterton wrote,",84,1.26,-12.249,-5.435,True,1
+235,604.176,606.077,1.901,4,fires will be kindled,84,0.501,-2.58,-4.738,True,5
+236,606.578,610.06,3.482,8,to testify that two and two makes four.,84,1.16,-7.675,-4.447,True,1
+237,611.22,611.821,0.601,1,Swords,85,0.5,-1.463,2.724,True,0
+238,612.321,613.321,1.0,3,will be drawn,85,0.561,-2.801,-0.973,True,0
+239,613.882,614.522,0.64,2,to prove,85,0.62,-5.642,-0.104,True,0
+240,615.142,615.923,0.781,2,that leaves,85,0.42,-5.857,-0.628,True,2
+241,616.343,616.843,0.5,2,are green,85,0.401,-5.899,-6.519,True,1
+242,617.244,617.884,0.64,2,in summer.,85,1.094,-6.441,-7.929,True,1
+243,618.978,619.538,0.56,2,The time,86,0.461,-5.251,-5.172,True,0
+244,619.999,621.039,1.04,3,of that battle,86,0.48,-10.825,-10.199,True,1
+245,621.519,621.799,0.28,1,has,86,0.401,-11.934,-9.758,True,0
+246,622.2,622.52,0.32,1,"come,",86,1.08,-8.863,-15.65,True,0
+247,623.6,625.241,1.641,5,but they will find us,86,0.36,-6.442,-8.099,True,1
+248,625.601,626.042,0.441,1,ready,86,0.5,-3.749,-10.182,True,1
+249,626.542,627.362,0.82,3,for the battle.,86,0.541,-10.124,-12.05,True,0
+250,627.903,628.643,0.74,4,Thank you very much.,87,,-3.358,-4.547,True,1

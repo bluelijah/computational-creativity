@@ -1,0 +1,8 @@
+{"step": "run", "started": "2026-11-27T16:26:23+00:00", "from_step": "delivery", "provider": "openai", "git_commit": "4240cac", "settings": {"delivery": {"sr": 16000, "hop_s": 0.01, "frame_s": 0.04, "fmin_hz": 75.0, "fmax_hz": 500.0, "min_pause_s": 0.2, "silence_ratio": 0.3}, "transcribe": {"model": "large-v3-turbo", "language": "en", "device": "cpu", "compute_type": "int8", "batch_size": 8}, "reactions": {"window_s": 2.0, "hop_s": 0.25, "threshold": 0.2, "min_event_s": 0.75, "merge_gap_s": 0.5, "batch_size": 32}, "tagging": {"gemini": "gemini-2.5-flash", "claude": "claude-opus-5-5", "openai": "gpt-5-mini"}}, "speaker_start_s": null, "tracked_phrase": "conservatives"}
+{"step": "delivery", "command": "scripts/extract_delivery.py meloni_2022_cpac", "started": "2026-11-27T16:26:27+00:00", "seconds": 330.5, "status": "ok"}
+{"step": "transcribe", "command": "scripts/transcribe.py meloni_2022_cpac", "started": "2026-11-27T16:31:57+00:00", "seconds": 1077.5, "status": "ok"}
+{"step": "reactions", "command": "scripts/detect_reactions.py meloni_2022_cpac", "started": "2026-11-27T16:49:55+00:00", "seconds": 610.7, "status": "ok"}
+{"step": "tag", "command": "scripts/tag_sentences.py meloni_2022_cpac --provider openai", "started": "2026-11-27T17:00:05+00:00", "seconds": 728.2, "status": "ok"}
+{"step": "timeline", "command": "scripts/build_timeline.py meloni_2022_cpac", "started": "2026-11-27T17:12:14+00:00", "seconds": 4.4, "status": "ok"}
+{"step": "aftermath", "command": "scripts/fetch_aftermath.py meloni_2022_cpac", "started": "2026-11-27T17:12:18+00:00", "seconds": 89.2, "status": "ok"}
+{"step": "draw", "command": "scripts/draw.py meloni_2022_cpac", "started": "2026-11-27T17:13:47+00:00", "seconds": 56.7, "status": "ok"}

@@ -20,10 +20,31 @@ loudness_db,applause_prob,0.1,0.298,False,Yousafzai 2013
 loudness_db,pause,0.0,-0.901,False,Yousafzai 2013
 pause,applause_prob,0.1,-0.282,False,Yousafzai 2013
 pitch_hz,applause_prob,-2.9,0.119,False,Yousafzai 2013
-applause_vote,applause_prob,-6.0,-0.33,True,King 1963 (excerpt)
-intensity,applause_prob,-6.0,-0.211,True,King 1963 (excerpt)
-intensity,loudness_db,2.5,0.247,False,King 1963 (excerpt)
-loudness_db,applause_prob,-0.6,0.193,False,King 1963 (excerpt)
-loudness_db,pause,0.0,-0.791,False,King 1963 (excerpt)
-pause,applause_prob,-0.4,-0.171,False,King 1963 (excerpt)
-pitch_hz,applause_prob,-0.9,0.079,False,King 1963 (excerpt)
+applause_vote,applause_prob,6.0,0.377,True,King 1963
+intensity,applause_prob,-6.0,-0.348,True,King 1963
+intensity,loudness_db,2.2,0.176,False,King 1963
+loudness_db,applause_prob,-0.5,0.202,False,King 1963
+loudness_db,pause,0.0,-0.774,False,King 1963
+pause,applause_prob,-0.4,-0.179,False,King 1963
+pitch_hz,applause_prob,-0.9,0.08,False,King 1963
+applause_vote,applause_prob,5.8,0.356,False,Trump 2017
+intensity,applause_prob,5.5,0.262,False,Trump 2017
+intensity,loudness_db,0.1,0.116,False,Trump 2017
+loudness_db,applause_prob,0.2,-0.195,False,Trump 2017
+loudness_db,pause,0.0,-0.796,False,Trump 2017
+pause,applause_prob,-1.3,-0.174,False,Trump 2017
+pitch_hz,applause_prob,-0.4,0.376,False,Trump 2017
+applause_vote,applause_prob,3.4,0.369,False,Meloni 2022
+intensity,applause_prob,5.4,0.347,False,Meloni 2022
+intensity,loudness_db,3.9,0.079,False,Meloni 2022
+loudness_db,applause_prob,6.0,0.143,True,Meloni 2022
+loudness_db,pause,0.0,-0.825,False,Meloni 2022
+pause,applause_prob,-1.4,-0.167,False,Meloni 2022
+pitch_hz,applause_prob,-0.6,0.32,False,Meloni 2022
+applause_vote,applause_prob,-6.0,-0.071,True,Wilders 2024
+intensity,applause_prob,-4.8,-0.094,False,Wilders 2024
+intensity,loudness_db,-1.1,0.031,False,Wilders 2024
+loudness_db,applause_prob,-0.8,-0.032,False,Wilders 2024
+loudness_db,pause,0.0,-0.798,False,Wilders 2024
+pause,applause_prob,0.8,-0.122,False,Wilders 2024
+pitch_hz,applause_prob,1.1,0.223,False,Wilders 2024

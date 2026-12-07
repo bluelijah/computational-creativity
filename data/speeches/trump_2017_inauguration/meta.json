@@ -1,0 +1,30 @@
+{
+  "id": "trump_2017_inauguration",
+  "speaker": "Donald J. Trump",
+  "title": "Inaugural Address",
+  "date": "2017-01-20",
+  "venue": "United States Capitol, Washington, D.C.",
+  "language": "en",
+  "audio_file": "audio.wav",
+  "source_url": "https://www.youtube.com/watch?v=sRBsJNdK1t0",
+  "notes": "audio.wav is gitignored; recreate it with scripts/import_audio.py from the source video.",
+  "source": "ABC News upload: \"Trump Inauguration Speech (FULL) | ABC News\" (audio extracted with scripts/import_audio.py)",
+  "speaker_start_s": 35.0,
+  "speaker_start_note": "Recording opens with the ceremony announcer introducing Trump (0-18 s) and crowd applause; Trump begins speaking at ~36 s.",
+  "aftermath": {
+    "window": [
+      "2016-12-15",
+      "2017-03-31"
+    ],
+    "wikipedia": [
+      "Inauguration_of_Donald_Trump",
+      "Presidency_of_Donald_Trump",
+      "Donald_Trump"
+    ],
+    "gdelt_queries": [
+      "\"american carnage\" trump",
+      "\"america first\" trump inauguration"
+    ]
+  },
+  "tracked_phrase": "america first"
+}

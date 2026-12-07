@@ -1,0 +1,26 @@
+{
+  "id": "meloni_2022_cpac",
+  "speaker": "Giorgia Meloni",
+  "title": "CPAC 2022 Address",
+  "date": "2022-02-26",
+  "venue": "Rosen Shingle Creek, Orlando, Florida",
+  "language": "en",
+  "audio_file": "audio.wav",
+  "source_url": "https://www.youtube.com/watch?v=ajBhHJ2YXjU",
+  "aftermath": {
+    "window": [
+      "2022-02-10",
+      "2022-03-20"
+    ],
+    "wikipedia": [
+      "Giorgia_Meloni",
+      "Brothers_of_Italy",
+      "Conservative_Political_Action_Conference"
+    ],
+    "gdelt_queries": [
+      "\"giorgia meloni\" cpac",
+      "\"rebels\" meloni cpac"
+    ]
+  },
+  "tracked_phrase": "conservatives"
+}

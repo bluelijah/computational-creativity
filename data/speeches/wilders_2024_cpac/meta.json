@@ -1,0 +1,28 @@
+{
+  "id": "wilders_2024_cpac",
+  "speaker": "Geert Wilders",
+  "title": "CPAC Hungary",
+  "date": "2024-04-26",
+  "venue": "Budapest",
+  "language": "en",
+  "audio_file": "audio.wav",
+  "source_url": "https://www.youtube.com/watch?v=_mih08qYbII",
+  "speaker_start_s": 17,
+  "excerpt": false,
+  "tracked_phrase": "freedom",
+  "aftermath": {
+    "window": [
+      "2024-04-10",
+      "2024-05-15"
+    ],
+    "wikipedia": [
+      "Geert_Wilders",
+      "Party_for_Freedom",
+      "Conservative_Political_Action_Conference"
+    ],
+    "gdelt_queries": [
+      "\"geert wilders\" cpac",
+      "\"wilders\" budapest cpac"
+    ]
+  }
+}

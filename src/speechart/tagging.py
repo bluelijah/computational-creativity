@@ -123,7 +123,9 @@ def tag_with_gemini(segments: pd.DataFrame, context: str, prompt_file: str = "rh
     os.environ.setdefault("SSL_CERT_FILE", certifi.where())
     log = log if log is not None else []
     # v1beta: older models (e.g. 2.5-flash) reject system instructions on v1
-    client = genai.Client(api_key=_gemini_key(), http_options=types.HttpOptions(api_version="v1beta"))
+    # timeout (ms): without one a stalled request waits forever
+    client = genai.Client(api_key=_gemini_key(),
+                          http_options=types.HttpOptions(api_version="v1beta", timeout=300_000))
     config = types.GenerateContentConfig(
         system_instruction=(PROMPTS / prompt_file).read_text(),
         response_mime_type="application/json",
@@ -135,13 +137,18 @@ def tag_with_gemini(segments: pd.DataFrame, context: str, prompt_file: str = "rh
         try:
             response = client.models.generate_content(
                 model=model, contents=build_user_message(segments, context), config=config)
-        except errors.ServerError as e:  # 503 "high demand" is common and temporary
-            log.append({**entry, "status": "server_error", "error": f"{e.code} {e.status}"})
+        except Exception as e:  # 503 "high demand" and timeouts are common and temporary
+            timed_out = "timeout" in type(e).__name__.lower()
+            if not (isinstance(e, errors.ServerError) or timed_out):
+                raise
+            code = "timeout" if timed_out else e.code
+            log.append({**entry, "status": "timeout" if timed_out else "server_error",
+                        "error": "timeout" if timed_out else f"{e.code} {e.status}"})
             overloads += 1
             if overloads > 5:
                 raise
             wait = 15 * 2 ** (overloads - 1)
-            print(f"{model}: {e.code}, retrying in {wait} s")
+            print(f"{model}: {code}, retrying in {wait} s", flush=True)
             time.sleep(wait)
             continue
         try:

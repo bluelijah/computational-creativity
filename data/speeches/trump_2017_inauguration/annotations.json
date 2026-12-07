@@ -1,0 +1,2617 @@
+{
+  "source": "gemini-2.5-flash via Gemini API, consensus of 4 independent runs (blind: transcript only)",
+  "prompt": "prompts/rhetoric_v1.md",
+  "run_log": "data/speeches/trump_2017_inauguration/tagging_runs/2026-12-07T105255_gemini-2.5-flash_x5.json",
+  "date": "2026-12-07",
+  "n_runs": 4,
+  "sentences": [
+    {
+      "seg_id": 2,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 0,
+      "addressee": "LEADERS",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": false,
+      "note": "Opening salutations"
+    },
+    {
+      "seg_id": 3,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Statement of national effort"
+    },
+    {
+      "seg_id": 4,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Continuation of national effort"
+    },
+    {
+      "seg_id": 5,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Determining the course of America"
+    },
+    {
+      "seg_id": 6,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "First of parallel will statements"
+    },
+    {
+      "seg_id": 7,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Second of parallel will statements"
+    },
+    {
+      "seg_id": 8,
+      "devices": [
+        "PUNCHLINE",
+        "CONTRAST",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "INACTION",
+      "invites_applause": true,
+      "note": "third item claptrap punchline"
+    },
+    {
+      "seg_id": 9,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 0,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "Describing the transfer of power"
+    },
+    {
+      "seg_id": 10,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 0,
+      "addressee": "WORLD",
+      "topic": "OTHER",
+      "invites_applause": false,
+      "note": "Continuation of transfer of power"
+    },
+    {
+      "seg_id": 11,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 1,
+      "addressee": "LEADERS",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": false,
+      "note": "Gratitude to Obama"
+    },
+    {
+      "seg_id": 12,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "LEADERS",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": false,
+      "note": "Praising the transition"
+    },
+    {
+      "seg_id": 13,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 1,
+      "addressee": "LEADERS",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": false,
+      "note": "Thank you"
+    },
+    {
+      "seg_id": 14,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "NEUTRAL",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Introducing the ceremony's meaning"
+    },
+    {
+      "seg_id": 15,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Special meaning"
+    },
+    {
+      "seg_id": 16,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "PUNCHLINE",
+        "CONTRAST"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "YOUTH",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "Transferring power back to the people"
+    },
+    {
+      "seg_id": 17,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 1,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "For too long setup"
+    },
+    {
+      "seg_id": 18,
+      "devices": [
+        "ACCUSATION",
+        "CONTRAST"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Capital vs people"
+    },
+    {
+      "seg_id": 19,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Contrast between Washington and people"
+    },
+    {
+      "seg_id": 20,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Contrast between politicians and jobs"
+    },
+    {
+      "seg_id": 21,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Establishment protecting itself"
+    },
+    {
+      "seg_id": 22,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Not protecting citizens"
+    },
+    {
+      "seg_id": 23,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "ANAPHORA",
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "First of victories contrast"
+    },
+    {
+      "seg_id": 24,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "ANAPHORA",
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Second of triumphs contrast"
+    },
+    {
+      "seg_id": 25,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "GRIEF",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Capital celebration vs struggling families"
+    },
+    {
+      "seg_id": 26,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "INACTION",
+      "invites_applause": true,
+      "note": "Turning point statement"
+    },
+    {
+      "seg_id": 27,
+      "devices": [
+        "DIRECT_ADDRESS"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Starting right here"
+    },
+    {
+      "seg_id": 28,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "ANAPHORA"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "It belongs to you"
+    },
+    {
+      "seg_id": 29,
+      "devices": [
+        "DIRECT_ADDRESS"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Extension of ownership"
+    },
+    {
+      "seg_id": 30,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "ANAPHORA"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "This is your day"
+    },
+    {
+      "seg_id": 31,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "ANAPHORA"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "This is your celebration"
+    },
+    {
+      "seg_id": 32,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Stuttered transition"
+    },
+    {
+      "seg_id": 33,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "PUNCHLINE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": true,
+      "note": "Your country punchline"
+    },
+    {
+      "seg_id": 34,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "What truly matters contrast"
+    },
+    {
+      "seg_id": 35,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "People become rulers again"
+    },
+    {
+      "seg_id": 36,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "INACTION",
+      "invites_applause": true,
+      "note": "Forgotten no longer"
+    },
+    {
+      "seg_id": 37,
+      "devices": [
+        "DIRECT_ADDRESS"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Everyone listening to you"
+    },
+    {
+      "seg_id": 38,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "STATISTIC"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Tens of millions"
+    },
+    {
+      "seg_id": 39,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Historic movement"
+    },
+    {
+      "seg_id": 40,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Nation exists to serve citizens"
+    },
+    {
+      "seg_id": 41,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "First part of list of American demands"
+    },
+    {
+      "seg_id": 42,
+      "devices": [
+        "LIST_OF_THREE",
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": true,
+      "note": "third item claptrap"
+    },
+    {
+      "seg_id": 43,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Righteous demands"
+    },
+    {
+      "seg_id": 44,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "GRIEF",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Different reality exists"
+    },
+    {
+      "seg_id": 45,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "GRIEF",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Inner city poverty and rusted factories"
+    },
+    {
+      "seg_id": 46,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Crime, gangs, drugs"
+    },
+    {
+      "seg_id": 47,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "American carnage stops"
+    },
+    {
+      "seg_id": 48,
+      "devices": [
+        "PUNCHLINE",
+        "ANAPHORA"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Stops right now"
+    },
+    {
+      "seg_id": 49,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "One nation, pain is our pain"
+    },
+    {
+      "seg_id": 50,
+      "devices": [
+        "LIST_OF_THREE",
+        "ANAPHORA"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "dreams are our dreams"
+    },
+    {
+      "seg_id": 51,
+      "devices": [
+        "PUNCHLINE",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "One heart, one home, one destiny"
+    },
+    {
+      "seg_id": 52,
+      "devices": [
+        "PERSONAL_TESTIMONY"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Oath of office"
+    },
+    {
+      "seg_id": 53,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Enriched foreign industry"
+    },
+    {
+      "seg_id": 54,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Defended other borders"
+    },
+    {
+      "seg_id": 55,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Spent trillions overseas"
+    },
+    {
+      "seg_id": 56,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Made other countries rich"
+    },
+    {
+      "seg_id": 57,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Strength and confidence dissipated"
+    },
+    {
+      "seg_id": 58,
+      "devices": [
+        "STATISTIC"
+      ],
+      "emotion": "GRIEF",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Factories shuttered and left"
+    },
+    {
+      "seg_id": 59,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Wealth of middle class ripped"
+    },
+    {
+      "seg_id": 60,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Redistributed world"
+    },
+    {
+      "seg_id": 61,
+      "devices": [
+        "PUNCHLINE",
+        "CONTRAST"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Looking only to the future"
+    },
+    {
+      "seg_id": 62,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "New decree in every city"
+    },
+    {
+      "seg_id": 63,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Every city, capital, hall of power"
+    },
+    {
+      "seg_id": 64,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "From this day forward"
+    },
+    {
+      "seg_id": 65,
+      "devices": [
+        "PUNCHLINE",
+        "ANAPHORA"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "America first slogan"
+    },
+    {
+      "seg_id": 66,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "America first repetition"
+    },
+    {
+      "seg_id": 67,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Every decision setup"
+    },
+    {
+      "seg_id": 68,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Trade, taxes, immigration decisions"
+    },
+    {
+      "seg_id": 69,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Making products, stealing companies, destroying jobs"
+    },
+    {
+      "seg_id": 70,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Protection leads to prosperity"
+    },
+    {
+      "seg_id": 71,
+      "devices": [
+        "PERSONAL_TESTIMONY",
+        "PUNCHLINE",
+        "WARNING",
+        "DIRECT_ADDRESS"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 3,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": true,
+      "note": "I will fight for you"
+    },
+    {
+      "seg_id": 72,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "America will start winning again"
+    },
+    {
+      "seg_id": 73,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Bring back jobs"
+    },
+    {
+      "seg_id": 74,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Bring back borders"
+    },
+    {
+      "seg_id": 75,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Bring back wealth"
+    },
+    {
+      "seg_id": 76,
+      "devices": [
+        "PUNCHLINE",
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Bring back dreams"
+    },
+    {
+      "seg_id": 77,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "build roads, highways, bridges"
+    },
+    {
+      "seg_id": 78,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Get people off welfare"
+    },
+    {
+      "seg_id": 79,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Buy American and hire American"
+    },
+    {
+      "seg_id": 80,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Seek friendship"
+    },
+    {
+      "seg_id": 81,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Interests first"
+    },
+    {
+      "seg_id": 82,
+      "devices": [
+        "CONTRAST"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Do not impose way of life"
+    },
+    {
+      "seg_id": 83,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "We will shine for everyone"
+    },
+    {
+      "seg_id": 84,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Reinforce alliances"
+    },
+    {
+      "seg_id": 85,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Total allegiance"
+    },
+    {
+      "seg_id": 86,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Loyalty to each other"
+    },
+    {
+      "seg_id": 87,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "No room for prejudice"
+    },
+    {
+      "seg_id": 88,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Bible quote"
+    },
+    {
+      "seg_id": 89,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Living in unity"
+    },
+    {
+      "seg_id": 90,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Speak minds, debate, pursue solidarity"
+    },
+    {
+      "seg_id": 91,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": true,
+      "note": "America is totally unstoppable"
+    },
+    {
+      "seg_id": 92,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "No fear"
+    },
+    {
+      "seg_id": 93,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "We are protected"
+    },
+    {
+      "seg_id": 94,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Protected by military"
+    },
+    {
+      "seg_id": 95,
+      "devices": [
+        "PUNCHLINE",
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Protected by God"
+    },
+    {
+      "seg_id": 96,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Think big and dream bigger"
+    },
+    {
+      "seg_id": 97,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Nation living as long as striving"
+    },
+    {
+      "seg_id": 98,
+      "devices": [
+        "ACCUSATION"
+      ],
+      "emotion": "ANGER",
+      "intensity": 2,
+      "addressee": "LEADERS",
+      "topic": "INACTION",
+      "invites_applause": false,
+      "note": "Politicians all talk no action"
+    },
+    {
+      "seg_id": 99,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "INACTION",
+      "invites_applause": true,
+      "note": "Time for empty talk is over"
+    },
+    {
+      "seg_id": 100,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Hour of action"
+    },
+    {
+      "seg_id": 101,
+      "devices": [
+        "WARNING",
+        "DIRECT_ADDRESS"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Do not allow anyone to tell you"
+    },
+    {
+      "seg_id": 102,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "No challenge can match America"
+    },
+    {
+      "seg_id": 103,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "We will not fail"
+    },
+    {
+      "seg_id": 104,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Country will thrive and prosper"
+    },
+    {
+      "seg_id": 105,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Unlock space, free earth, harness energies"
+    },
+    {
+      "seg_id": 106,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "New national pride"
+    },
+    {
+      "seg_id": 107,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Black or brown or white"
+    },
+    {
+      "seg_id": 108,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Freedoms and flag"
+    },
+    {
+      "seg_id": 109,
+      "devices": [
+        "LIST_OF_THREE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "MORAL_JUDGEMENT",
+      "invites_applause": false,
+      "note": "Detroit or Nebraska child"
+    },
+    {
+      "seg_id": 110,
+      "devices": [
+        "DIRECT_ADDRESS"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": false,
+      "note": "So to all Americans"
+    },
+    {
+      "seg_id": 111,
+      "devices": [
+        "WARNING",
+        "DIRECT_ADDRESS",
+        "PUNCHLINE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 3,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": true,
+      "note": "Never be ignored again"
+    },
+    {
+      "seg_id": 112,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Your voice, hopes, dreams"
+    },
+    {
+      "seg_id": 113,
+      "devices": [
+        "DIRECT_ADDRESS",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "YOUTH",
+      "topic": "PERSONAL_STAKES",
+      "invites_applause": false,
+      "note": "Courage, goodness, love"
+    },
+    {
+      "seg_id": 114,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Make America strong again"
+    },
+    {
+      "seg_id": 115,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Make America wealthy again"
+    },
+    {
+      "seg_id": 116,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Make America proud again"
+    },
+    {
+      "seg_id": 117,
+      "devices": [
+        "ANAPHORA",
+        "LIST_OF_THREE"
+      ],
+      "emotion": "RESOLVE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": false,
+      "note": "Make America safe again"
+    },
+    {
+      "seg_id": 118,
+      "devices": [
+        "PUNCHLINE",
+        "LIST_OF_THREE",
+        "ANAPHORA"
+      ],
+      "emotion": "DEFIANCE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "FUTURE_WARNING",
+      "invites_applause": true,
+      "note": "Make America great again"
+    },
+    {
+      "seg_id": 119,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": false,
+      "note": "Thank you closing"
+    },
+    {
+      "seg_id": 120,
+      "devices": [
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": false,
+      "note": "God bless you"
+    },
+    {
+      "seg_id": 121,
+      "devices": [
+        "PUNCHLINE",
+        "ANAPHORA"
+      ],
+      "emotion": "HOPE",
+      "intensity": 2,
+      "addressee": "WORLD",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": true,
+      "note": "God bless America"
+    },
+    {
+      "seg_id": 122,
+      "devices": [
+        "NONE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 1,
+      "addressee": "WORLD",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": false,
+      "note": "Thank you repetition"
+    },
+    {
+      "seg_id": 123,
+      "devices": [
+        "PUNCHLINE"
+      ],
+      "emotion": "HOPE",
+      "intensity": 3,
+      "addressee": "WORLD",
+      "topic": "GREETING_CLOSING",
+      "invites_applause": true,
+      "note": "Final God bless America"
+    }
+  ],
+  "agreement": [
+    {
+      "seg_id": 2,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 3,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 4,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 5,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 6,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:2/4|LIST_OF_THREE:2/4",
+      "device_agreement": 0.5
+    },
+    {
+      "seg_id": 7,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:2/4|LIST_OF_THREE:2/4",
+      "device_agreement": 0.5
+    },
+    {
+      "seg_id": 8,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/4|CONTRAST:4/4|LIST_OF_THREE:2/4",
+      "device_agreement": 0.833
+    },
+    {
+      "seg_id": 9,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 10,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 11,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 12,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 13,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 14,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 15,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 16,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:4/4|PUNCHLINE:4/4|CONTRAST:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 17,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 18,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:4/4|CONTRAST:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 19,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "CONTRAST:4/4|ACCUSATION:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 20,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "CONTRAST:4/4|ACCUSATION:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 21,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "CONTRAST:4/4|ACCUSATION:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 22,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "CONTRAST:4/4|ACCUSATION:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 23,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|DIRECT_ADDRESS:3/4|ACCUSATION:2/4|CONTRAST:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 24,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|DIRECT_ADDRESS:3/4|ACCUSATION:2/4|CONTRAST:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 25,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "CONTRAST:4/4|ACCUSATION:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 26,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 27,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 28,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:4/4|ANAPHORA:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 29,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:3/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 30,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:4/4|ANAPHORA:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 31,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:4/4|ANAPHORA:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 32,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 1,
+      "device_votes": "NONE:3/4|DIRECT_ADDRESS:1/4|ANAPHORA:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 33,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:4/4|PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 34,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "CONTRAST:4/4|PUNCHLINE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 35,
+      "n_runs": 4,
+      "applause_vote": 0.75,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:3/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 36,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 37,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 38,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:4/4|STATISTIC:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 39,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 40,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 41,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 42,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:4/4|PUNCHLINE:2/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 43,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 44,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "CONTRAST:3/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 45,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "LIST_OF_THREE:3/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 46,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 47,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:3/4|ANAPHORA:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 48,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/4|ANAPHORA:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 49,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:3/4|ANAPHORA:1/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 50,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:3/4|ANAPHORA:2/4",
+      "device_agreement": 0.625
+    },
+    {
+      "seg_id": 51,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/4|LIST_OF_THREE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 52,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PERSONAL_TESTIMONY:3/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 53,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:4/4|LIST_OF_THREE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 54,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 55,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:4/4|STATISTIC:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 56,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 57,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:2/4|LIST_OF_THREE:1/4|ACCUSATION:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 58,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "STATISTIC:2/4|NONE:1/4|ACCUSATION:1/4",
+      "device_agreement": 0.625
+    },
+    {
+      "seg_id": 59,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "NONE:3/4|ACCUSATION:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 60,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "NONE:3/4|ACCUSATION:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 61,
+      "n_runs": 4,
+      "applause_vote": 0.75,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "CONTRAST:4/4|PUNCHLINE:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 62,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:2/4|LIST_OF_THREE:2/4",
+      "device_agreement": 0.5
+    },
+    {
+      "seg_id": 63,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 64,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 65,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/4|ANAPHORA:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 66,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 67,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 68,
+      "n_runs": 4,
+      "applause_vote": 0.5,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:4/4|PUNCHLINE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 69,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "LIST_OF_THREE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 70,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 71,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/4|DIRECT_ADDRESS:3/4|PERSONAL_TESTIMONY:2/4|WARNING:2/4",
+      "device_agreement": 0.688
+    },
+    {
+      "seg_id": 72,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 73,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 74,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 75,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 76,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/4|ANAPHORA:4/4|LIST_OF_THREE:3/4",
+      "device_agreement": 0.917
+    },
+    {
+      "seg_id": 77,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:3/4|PUNCHLINE:1/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 78,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 79,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 80,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 81,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "CONTRAST:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 82,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "CONTRAST:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 83,
+      "n_runs": 4,
+      "applause_vote": 0.5,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "NONE:2/4|PUNCHLINE:2/4",
+      "device_agreement": 0.5
+    },
+    {
+      "seg_id": 84,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "NONE:3/4|PUNCHLINE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 85,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:3/4|PUNCHLINE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 86,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 1,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 87,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:4/4|PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 88,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 89,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 90,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 91,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 92,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 93,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "NONE:3/4|ANAPHORA:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 94,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:2/4|NONE:2/4",
+      "device_agreement": 0.5
+    },
+    {
+      "seg_id": 95,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/4|ANAPHORA:2/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 96,
+      "n_runs": 4,
+      "applause_vote": 0.5,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:2/4|NONE:2/4",
+      "device_agreement": 0.5
+    },
+    {
+      "seg_id": 97,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 98,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "ACCUSATION:3/4|CONTRAST:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 99,
+      "n_runs": 4,
+      "applause_vote": 0.75,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 100,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 101,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "WARNING:4/4|DIRECT_ADDRESS:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 102,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 103,
+      "n_runs": 4,
+      "applause_vote": 0.75,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:3/4|NONE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 104,
+      "n_runs": 4,
+      "applause_vote": 0.5,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "NONE:2/4|PUNCHLINE:2/4",
+      "device_agreement": 0.5
+    },
+    {
+      "seg_id": 105,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 106,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "NONE:3/4|LIST_OF_THREE:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 107,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:2/4|NONE:1/4|PUNCHLINE:1/4",
+      "device_agreement": 0.625
+    },
+    {
+      "seg_id": 108,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "LIST_OF_THREE:4/4|PUNCHLINE:1/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 109,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 2,
+      "device_votes": "LIST_OF_THREE:2/4|NONE:2/4",
+      "device_agreement": 0.5
+    },
+    {
+      "seg_id": 110,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 111,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:4/4|PUNCHLINE:4/4|WARNING:2/4",
+      "device_agreement": 0.833
+    },
+    {
+      "seg_id": 112,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "DIRECT_ADDRESS:4/4|LIST_OF_THREE:2/4|ANAPHORA:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 113,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 1,
+      "device_votes": "DIRECT_ADDRESS:4/4|LIST_OF_THREE:2/4|PUNCHLINE:1/4|ANAPHORA:1/4",
+      "device_agreement": 0.75
+    },
+    {
+      "seg_id": 114,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 115,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 116,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 117,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 0.75,
+      "intensity_spread": 0,
+      "device_votes": "ANAPHORA:4/4|LIST_OF_THREE:3/4",
+      "device_agreement": 0.875
+    },
+    {
+      "seg_id": 118,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/4|LIST_OF_THREE:4/4|ANAPHORA:2/4",
+      "device_agreement": 0.833
+    },
+    {
+      "seg_id": 119,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 1,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 120,
+      "n_runs": 4,
+      "applause_vote": 0.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "ANAPHORA:2/4|NONE:1/4|DIRECT_ADDRESS:1/4",
+      "device_agreement": 0.625
+    },
+    {
+      "seg_id": 121,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 1,
+      "device_votes": "PUNCHLINE:3/4|ANAPHORA:2/4",
+      "device_agreement": 0.625
+    },
+    {
+      "seg_id": 122,
+      "n_runs": 4,
+      "applause_vote": 0.25,
+      "emotion_agreement": 0.5,
+      "intensity_spread": 1,
+      "device_votes": "NONE:4/4",
+      "device_agreement": 1.0
+    },
+    {
+      "seg_id": 123,
+      "n_runs": 4,
+      "applause_vote": 1.0,
+      "emotion_agreement": 1.0,
+      "intensity_spread": 0,
+      "device_votes": "PUNCHLINE:4/4|ANAPHORA:1/4",
+      "device_agreement": 0.875
+    }
+  ]
+}
