@@ -189,6 +189,8 @@ div:has(> .st-key-composer) {{ position: sticky; bottom: 0.75rem; z-index: 1000;
 [class*="st-key-composer"] [data-testid="stTab"][aria-selected="true"] p {{ color: {BLUE} !important; }}
 .st-key-composer_side {{ border-top: 4px solid {BLUE}; padding-top: 0.5rem; }}
 section[data-testid="stSidebar"] {{ min-width: 24rem; }}
+/* start the sidebar at the same height as the page title (eyebrow) on the right */
+[data-testid="stSidebarUserContent"] {{ padding-top: 23px; }}
 .st-key-add_passage button {{ background-color: {BLUE} !important; border-color: {BLUE} !important; color: #FFFFFF !important; }}
 .st-key-add_passage button:hover {{ background-color: #0A4BB8 !important; border-color: #0A4BB8 !important; }}
 @media (prefers-color-scheme: dark) {{

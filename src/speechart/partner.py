@@ -324,12 +324,21 @@ def candidates(session: Session, corpus: pd.DataFrame, corpus_emb: np.ndarray, e
         ex = ex.sample(min(2, len(ex)), random_state=k) if len(ex) else seg.head(0)
         body = [f"Your last passage reads at **{here:.1f}** (0-3); {target_name} sat at **{want_now:.1f}** here "
                 f"and moves to **{want_next:.1f}** next.", "", *rows, "",
-                {"raise": f"**Next passage: push higher.** Aim for intensity {want_next:.1f}: a sharper claim, "
-                          f"a named target, a shorter sentence. {target_name}'s dominant emotion in this stretch is "
-                          f"**{emo}**.",
-                 "lower": f"**Next passage: come down.** Give the room a breath: a plain fact, a quieter image, "
-                          f"then build again. The dominant emotion here is **{emo}**.",
-                 "hold": f"**You're on the arc: hold this level** and deepen it, staying with **{emo}**."}[move]]
+                *{"raise": [f"**Next passage: push higher.**",
+                            f"- Aim for intensity **{want_next:.1f}**",
+                            "- Make a sharper claim",
+                            "- Name a target: who or what is to blame, or must act",
+                            "- Use shorter sentences",
+                            f"- Lean into **{emo}**, {target_name}'s main emotion in this stretch"],
+                  "lower": [f"**Next passage: come down.**",
+                            f"- Drop to intensity **{want_next:.1f}**",
+                            "- Give the room a breath: a plain fact or a quieter image",
+                            "- Then build again toward the end of the passage",
+                            f"- Stay with **{emo}**, the main emotion here"],
+                  "hold": [f"**Next passage: hold this level.**",
+                           f"- Stay near intensity **{want_next:.1f}**",
+                           "- Deepen the point you just made rather than starting a new one",
+                           f"- Keep the emotion at **{emo}**"]}[move]]
         if len(ex):
             body += ["", f"**What that stretch of {target_name} sounds like:**"]
             body += [f"- “{e.text}” ({e.emotion.lower()}, {e.intensity})" for e in ex.itertuples()]
