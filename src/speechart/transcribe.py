@@ -162,6 +162,11 @@ def transcribe_speechmatics(audio_path: str | Path, language: str = "en") -> tup
     if not key:
         raise RuntimeError("Set SPEECHMATICS_API_KEY (environment or .env)")
 
+    # python.org builds of Python ship without system root certificates, so the
+    # WebSocket TLS handshake fails; use certifi's bundle (as tagging.py does).
+    import certifi
+    os.environ.setdefault("SSL_CERT_FILE", certifi.where())
+
     audio, _ = librosa.load(str(audio_path), sr=WHISPER_SR, mono=True)
     pcm = (audio * 32767).astype(np.int16).tobytes()  # s16le, 16 kHz mono
 

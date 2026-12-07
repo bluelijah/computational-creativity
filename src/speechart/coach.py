@@ -274,6 +274,65 @@ def historical_authenticity(passage_tags: list[dict], profile: ReferenceProfile,
 
 # ---------------------------------------------------------------- communication effectiveness (§3)
 
+STRICT_EVAL_PROMPT = (
+    "You are a demanding speech coach judging one passage of a speech in rehearsal. Grade it the way a "
+    "speechwriting professor would grade it, not the way a friend would. Calibration:\n"
+    "- 0-10: not a speech passage (greetings only, mic checks, fragments, filler, 'hello, testing').\n"
+    "- 10-35: says something but flat, vague or clumsy; no clear point or device.\n"
+    "- 35-60: competent amateur: a clear point, some craft, little that would move a room.\n"
+    "- 60-80: strong: vivid, well built, deliberate rhetoric, a line people might remember.\n"
+    "- 80-100: exceptional, comparable to the best passages of famous political speeches. Rare.\n"
+    "Most rehearsal passages belong between 15 and 55. Score each dimension separately and reply with "
+    "JSON only, no code fence:\n"
+    '{"clarity": N, "persuasiveness": N, "storytelling": N, "emotional_impact": N, '
+    '"engagement": N, "coherence": N, "memorability": N, "call_to_action": N}\n\n'
+)
+_LLM_CACHE: dict[tuple[str, str], dict[str, float]] = {}
+
+
+def parse_json_reply(raw: str) -> dict:
+    """Parse an LLM's JSON reply, tolerating ```json fences and text around the object."""
+    import json
+
+    text = raw.strip()
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end == -1:
+        raise ValueError(f"no JSON object in reply: {raw[:80]!r}")
+    return json.loads(text[start:end + 1])
+
+
+# ---------------------------------------------------------------- substance (how much there is to judge)
+
+TARGET_PASSAGE_WORDS = 30
+
+
+def substance(passage_tags: list[dict], passage_text: str) -> tuple[float, list[str]]:
+    """A 0-1 multiplier for how much speech there is to judge, plus the reasons it is low.
+
+    Length: full credit from TARGET_PASSAGE_WORDS words; a three-word mic check gets ~0.16.
+    Content: sentences carrying no device and no emotional charge pull it down to 0.35.
+    """
+    words = len(passage_text.split())
+    length = min(1.0, words / TARGET_PASSAGE_WORDS) ** 0.8
+    reasons = []
+    if words < TARGET_PASSAGE_WORDS:
+        reasons.append(f"only {words} word{'s' if words != 1 else ''}: a passage needs about "
+                       f"{TARGET_PASSAGE_WORDS} to make a point")
+    if passage_tags:
+        tags = pd.DataFrame(passage_tags)
+        device_share = float(tags["devices"].astype(str).map(
+            lambda d: any(x != "NONE" for x in d.split("|"))).mean())
+        charge = float(tags["intensity"].mean()) / 3 if "intensity" in tags else 0.0
+    else:
+        device_share = charge = 0.0
+    content = 0.35 + 0.65 * min(1.0, (device_share + charge) / 1.2)
+    if device_share == 0:
+        reasons.append("no rhetorical device in any sentence")
+    if charge < 0.2:
+        reasons.append("emotionally flat (intensity near 0)")
+    return round(length * content, 3), reasons
+
+
 def communication_effectiveness(passage_tags: list[dict], passage_text: str = "",
                                 provider: str = "gemini",
                                 generate_fn=None) -> dict[str, float]:
@@ -289,18 +348,15 @@ def communication_effectiveness(passage_tags: list[dict], passage_text: str = ""
         return {k: 50.0 for k in keys}
 
     if generate_fn is not None:
+        cache_key = (passage_text, provider)
+        if cache_key in _LLM_CACHE:
+            return dict(_LLM_CACHE[cache_key])
         try:
-            prompt = (
-                "You are evaluating a speech passage for communication effectiveness. "
-                "Score each dimension 0-100 and reply as JSON only:\n"
-                '{"clarity": N, "persuasiveness": N, "storytelling": N, "emotional_impact": N, '
-                '"engagement": N, "coherence": N, "memorability": N, "call_to_action": N}\n\n'
-                f"Passage:\n{passage_text[:1500]}"
-            )
-            import json as _json
-            raw = generate_fn(prompt, provider)
-            data = _json.loads(raw)
-            return {k: round(float(data.get(k, 50)), 1) for k in keys}
+            raw = generate_fn(STRICT_EVAL_PROMPT + f"Passage:\n{passage_text[:1500]}", provider)
+            data = parse_json_reply(raw)
+            scores = {k: round(min(100.0, max(0.0, float(data.get(k, 0)))), 1) for k in keys}
+            _LLM_CACHE[cache_key] = scores
+            return dict(scores)
         except Exception:
             pass  # fall through to heuristics
 
@@ -334,17 +390,21 @@ class CoachScore:
     speaking_metrics: dict = field(default_factory=dict)
     authenticity_metrics: dict = field(default_factory=dict)
     effectiveness_metrics: dict = field(default_factory=dict)
-    sound_like: float = 0.0
+    sound_like: float | None = None      # None for text-only passages (no audio to judge)
     speak_like: float = 0.0
     move_like: float = 0.0
     what_went_well: str = ""
     what_to_improve: str = ""
     next_objective: str = ""
+    substance: float = 1.0
+    penalties: list = field(default_factory=list)
+    comparison: list = field(default_factory=list)   # side-by-side rows vs the reference (compare_with_reference)
 
 
 def score_passage(passage_tags: list[dict], passage_text: str, profile: ReferenceProfile,
                   delivery: dict | None = None, bin_index: int = 0,
-                  provider: str = "gemini", generate_fn=None) -> CoachScore:
+                  provider: str = "gemini", generate_fn=None,
+                  reference: pd.DataFrame | None = None) -> CoachScore:
     """Score one passage against the reference profile, producing the full dashboard."""
     sp = speaking_performance(delivery, passage_text)
     ha = historical_authenticity(passage_tags, profile, passage_text, delivery, bin_index)
@@ -355,7 +415,9 @@ def score_passage(passage_tags: list[dict], passage_text: str, profile: Referenc
     sp_vals = [sp[k] for k in sp_keys if sp.get(k) is not None]
     if sp.get("pace_score") is not None:
         sp_vals.append(sp["pace_score"])
-    speaking_delivery = round(float(np.mean(sp_vals)), 1) if sp_vals else 50.0
+    has_audio = bool(delivery)
+    speaking_delivery = round(float(np.mean(sp_vals)), 1) if (sp_vals and has_audio) else None
+    subst, penalties = substance(passage_tags, passage_text)
 
     # historical authenticity score
     ha_keys = ["vocabulary_similarity", "sentence_structure", "rhetorical_devices",
@@ -375,26 +437,27 @@ def score_passage(passage_tags: list[dict], passage_text: str, profile: Referenc
     # emotional expression
     emotional = ha.get("emotional_delivery", 50.0)
 
-    # three separate scores (§8)
-    sound_like = round(float(np.mean([
-        sp.get("vocal_variety") or 50, sp.get("intonation") or 50,
-        sp.get("pausing") or 50, ha.get("speech_rhythm", 50),
+    # three separate scores (§8); missing measurements are left out, not counted as 50
+    sound_vals = [v for v in (sp.get("vocal_variety"), sp.get("intonation"), sp.get("pausing"),
+                              ha.get("speech_rhythm") if has_audio else None) if v is not None]
+    sound_like = round(float(np.mean(sound_vals)), 1) if (has_audio and sound_vals) else None
+    speak_like = round(subst * float(np.mean([
+        ha.get("vocabulary_similarity", 0), ha.get("sentence_structure", 0),
+        ha.get("rhetorical_devices", 0),
     ])), 1)
-    speak_like = round(float(np.mean([
-        ha.get("vocabulary_similarity", 50), ha.get("sentence_structure", 50),
-        ha.get("rhetorical_devices", 50),
-    ])), 1)
-    move_like = round(float(np.mean([
-        ce.get("persuasiveness", 50), ce.get("emotional_impact", 50),
-        ce.get("storytelling", 50), ce.get("engagement", 50),
+    move_like = round(subst * float(np.mean([
+        ce.get("persuasiveness", 0), ce.get("emotional_impact", 0),
+        ce.get("storytelling", 0), ce.get("engagement", 0),
     ])), 1)
 
-    # weighted overall (§6 weighting, learning/user-experience tracked separately)
-    overall = round(
-        speaking_delivery * WEIGHTS["speaking_performance"]
-        + hist_auth * WEIGHTS["historical_authenticity"]
-        + comm_eff * WEIGHTS["communication_effectiveness"]
-    , 1)
+    # weighted overall (§6 weighting over the parts that could be measured, scaled to 0-100),
+    # then multiplied by substance so a mic check or a greeting cannot score well
+    parts = [(hist_auth, WEIGHTS["historical_authenticity"]),
+             (comm_eff, WEIGHTS["communication_effectiveness"])]
+    if speaking_delivery is not None:
+        parts.append((speaking_delivery, WEIGHTS["speaking_performance"]))
+    raw = sum(v * w for v, w in parts) / sum(w for _, w in parts)
+    overall = round(raw * subst, 1)
 
     # feedback text
     strengths = []
@@ -402,12 +465,14 @@ def score_passage(passage_tags: list[dict], passage_text: str, profile: Referenc
         strengths.append("strong use of rhetorical devices")
     if emotional >= 70:
         strengths.append("good emotional delivery")
-    if speaking_delivery >= 70:
+    if speaking_delivery is not None and speaking_delivery >= 70:
         strengths.append("solid vocal delivery")
     if ce.get("persuasiveness", 0) >= 70:
         strengths.append("persuasive language")
+    if subst < 0.5:
+        strengths = []   # nothing to praise in a passage this thin
     what_went_well = ("Strong " + " and ".join(strengths) + ".") if strengths else \
-        "Keep going — every passage builds skill."
+        "Nothing stands out yet."
 
     improvements = []
     if sp.get("pausing") is not None and sp["pausing"] < 60:
@@ -418,11 +483,15 @@ def score_passage(passage_tags: list[dict], passage_text: str, profile: Referenc
         improvements.append("closer match to the reference speech's rhythm")
     if ce.get("clarity", 100) < 60:
         improvements.append("sharper message clarity")
-    what_to_improve = ("Work on " + ", ".join(improvements) + ".") if improvements else \
+    improvements = penalties + improvements
+    what_to_improve = ("Work on: " + "; ".join(improvements) + ".") if improvements else \
         "Maintain this level and aim for even more impact."
 
     # next practice objective
-    if sp.get("pausing") is not None and sp["pausing"] < 60:
+    if subst < 0.5:
+        next_obj = (f"Say something with a point: about {TARGET_PASSAGE_WORDS} words, one clear claim, "
+                    "and one rhetorical device (a contrast or a list of three).")
+    elif sp.get("pausing") is not None and sp["pausing"] < 60:
         next_obj = "Deliver the next passage using three deliberate rhetorical pauses."
     elif ha.get("rhetorical_devices", 100) < 60:
         next_obj = "Use at least two rhetorical devices you haven't tried yet in the next passage."
@@ -431,9 +500,16 @@ def score_passage(passage_tags: list[dict], passage_text: str, profile: Referenc
     else:
         next_obj = "Deliver the next passage with a stronger emotional crescendo."
 
+    comparison: list[dict] = []
+    if reference is not None and len(reference):
+        comparison = compare_with_reference(passage_tags, passage_text, reference, profile.speech, delivery)
+        what_went_well, what_to_improve, next_obj = feedback_from_comparison(
+            comparison, profile.speech, subst, penalties)
+
     return CoachScore(
+        comparison=comparison,
         overall=overall,
-        speaking_delivery=speaking_delivery,
+        speaking_delivery=speaking_delivery if speaking_delivery is not None else 0.0,
         historical_authenticity=hist_auth,
         rhetorical_techniques=rhetorical,
         communication_effectiveness=comm_eff,
@@ -447,6 +523,8 @@ def score_passage(passage_tags: list[dict], passage_text: str, profile: Referenc
         what_went_well=what_went_well,
         what_to_improve=what_to_improve,
         next_objective=next_obj,
+        substance=subst,
+        penalties=penalties,
     )
 
 
@@ -465,3 +543,169 @@ def progress_summary(all_scores: list[CoachScore]) -> dict:
         "improvement": round(last - first, 1),
         "trend": "improving" if last > first else "stable" if last == first else "declining",
     }
+
+
+# ---------------------------------------------------------------- side-by-side comparison with the reference
+
+def reference_segment(corpus: pd.DataFrame, speech: str, bin_index: int, bins: int = 5) -> pd.DataFrame:
+    """The sentences of the reference speech in the same part (fifth) as the passage."""
+    sub = corpus[corpus.speech == speech]
+    b = np.minimum((sub.pos * bins).astype(int), bins - 1)
+    return sub[b == bin_index]
+
+
+def _device_set(tags: pd.DataFrame) -> pd.Series:
+    """Share of sentences carrying each device."""
+    if not len(tags):
+        return pd.Series(dtype=float)
+    d = tags["devices"].astype(str).str.split("|").explode()
+    return (d[d != "NONE"].value_counts() / len(tags))
+
+
+def compare_with_reference(passage_tags: list[dict], passage_text: str, ref: pd.DataFrame,
+                           speech: str, delivery: dict | None = None) -> list[dict]:
+    """Concrete, aspect-by-aspect comparison of one passage with the matching part of the reference.
+
+    Each row: aspect, you, them, gap (bool), advice (what to actually do), example (a real line of theirs).
+    """
+    from speechart.partner import DEVICE_LABEL, DEVICE_WHY
+
+    name = speech.split()[0]
+    rows: list[dict] = []
+    if not len(ref) or not passage_tags:
+        return rows
+    you = pd.DataFrame(passage_tags)
+
+    # emotional charge
+    yi, ti = float(you.intensity.mean()), float(ref.intensity.mean())
+    yemo = you.emotion.value_counts().index[0].lower()
+    temo = ref.emotion.value_counts().index[0].lower()
+    same = ref[ref.emotion.str.lower() == temo]
+    top = (same if len(same) else ref).sort_values("intensity", ascending=False).iloc[0]
+    gap = ti - yi > 0.5
+    rows.append({
+        "aspect": "Emotional charge",
+        "you": f"{yi:.1f}/3, mostly {yemo}", "them": f"{ti:.1f}/3, mostly {temo}", "gap": gap or yi - ti > 0.8,
+        "advice": (f"{name} is running hotter here. Stop describing and take a position: name what is at stake "
+                   f"and who will pay for it, in a {temo} register." if gap else
+                   f"You are more charged than {name} at this point. Earn it: one plain, calm sentence first makes "
+                   "the next strong one land." if yi - ti > 0.8 else
+                   f"Your charge matches {name} at this point of the speech."),
+        "example": f"“{top.text}” ({top.emotion.lower()}, {int(top.intensity)}/3)",
+    })
+
+    # rhetorical devices: what they use here that you don't
+    ys, ts = _device_set(you), _device_set(ref)
+    missing = [d for d in ts.index if d not in ys.index and ts[d] >= 0.15][:2]
+    shared = [d for d in ys.index if d in ts.index]
+    fmt = lambda s: ", ".join(f"{d.replace('_', ' ').lower()} {v:.0%}" for d, v in s.head(3).items()) or "none"
+    if missing:
+        advice = []
+        examples = []
+        for d in missing:
+            ex = ref[ref.devices.str.contains(d)].iloc[0]
+            advice.append(f"**Add {DEVICE_LABEL.get(d, d.lower())}** ({ts[d]:.0%} of {name}'s sentences here). "
+                          f"{DEVICE_WHY.get(d, '')}")
+            examples.append(f"“{ex.text}”")
+        rows.append({"aspect": "Rhetorical devices", "you": fmt(ys), "them": fmt(ts), "gap": True,
+                     "advice": " ".join(advice), "example": " · ".join(examples)})
+    else:
+        rows.append({"aspect": "Rhetorical devices", "you": fmt(ys), "them": fmt(ts), "gap": False,
+                     "advice": (f"You use the same tools as {name} here ("
+                                + ", ".join(d.replace('_', ' ').lower() for d in shared) + ")." if shared else
+                                f"{name} uses few devices in this stretch; plain speech is the right call."),
+                     "example": ""})
+
+    # sentence length
+    ylen = np.mean([len(t.split()) for t in you.text]) if "text" in you else len(passage_text.split())
+    tlen = float(ref.text.str.split().str.len().mean())
+    short = ref[ref.text.str.split().str.len() <= max(6, tlen * 0.6)]
+    gap = abs(ylen - tlen) / max(tlen, 1) > 0.4
+    rows.append({
+        "aspect": "Sentence length",
+        "you": f"{ylen:.0f} word{'s' if round(ylen) != 1 else ''}", "them": f"{tlen:.0f} words", "gap": gap,
+        "advice": (f"Your sentences are much longer than {name}'s. Split each one at its main verb; end on the "
+                   "word that matters most." if gap and ylen > tlen else
+                   f"Your sentences are much shorter than {name}'s. Let one sentence build: add the reason or the "
+                   "image after the claim." if gap else "Your sentence length is in line with theirs."),
+        "example": f"“{short.iloc[0].text}”" if gap and ylen > tlen and len(short) else "",
+    })
+
+    # who is spoken to
+    yad = you.addressee.value_counts().index[0] if "addressee" in you else "NONE"
+    tad = ref.addressee.value_counts().index[0]
+    if tad != "NONE" and yad != tad:
+        ex = ref[ref.addressee == tad].iloc[0]
+        rows.append({"aspect": "Who you speak to", "you": "nobody in particular" if yad == "NONE" else yad.lower(),
+                     "them": tad.lower(), "gap": True,
+                     "advice": f"{name} talks to the {tad.lower()} here. Pick a listener and say 'you' to them; "
+                               "a speech addressed to no one moves no one.",
+                     "example": f"“{ex.text}”"})
+
+    # lines built for a reaction
+    ya, ta = float(you.invites_applause.mean()), float(ref.invites_applause.mean())
+    real = int(ref.reaction_after.astype(str).str.contains("applause").sum())
+    if ta - ya > 0.15:
+        ex = ref[ref.invites_applause.astype(bool)].iloc[0]
+        rows.append({"aspect": "Lines built for a reaction", "you": f"{ya:.0%} of sentences",
+                     "them": f"{ta:.0%} ({real} real applause here)", "gap": True,
+                     "advice": "Give the room a cue: end one sentence on a short, complete punchline (the second "
+                               "half of a contrast, or the third item of a list), then stop.",
+                     "example": f"“{ex.text}”"})
+
+    # delivery, only for recorded passages
+    if delivery:
+        wpm = delivery.get("speaking_rate_wpm")
+        twpm = float(ref.pace_wps_last5s.mean() * 60) if ref.pace_wps_last5s.notna().any() else None
+        if wpm and twpm:
+            gap = abs(wpm - twpm) / twpm > 0.2
+            rows.append({"aspect": "Pace", "you": f"{wpm:.0f} words/min", "them": f"{twpm:.0f} words/min",
+                         "gap": gap,
+                         "advice": (f"Slow down to about {twpm:.0f} words/min: breathe at every full stop." if gap and wpm > twpm
+                                    else f"Pick up to about {twpm:.0f} words/min; drive through the middle of "
+                                         "sentences and slow only for the last words." if gap
+                                    else "Your pace matches theirs."), "example": ""})
+        mp, tp = delivery.get("mean_pause_s"), float(ref.pause_after_s.median())
+        if mp is not None:
+            gap = mp < tp * 0.6
+            rows.append({"aspect": "Pauses", "you": f"{mp:.1f} s", "them": f"{tp:.1f} s after a sentence",
+                         "gap": gap,
+                         "advice": (f"Hold your pauses longer, about {tp:.1f} s after each sentence. Silence is "
+                                    "where the audience takes the point in." if gap else "Your pauses are long enough."),
+                         "example": ""})
+        pf, tf = delivery.get("pitch_fall_st"), float(ref.pitch_fall_st.median())
+        if pf is not None and np.isfinite(tf):
+            gap = tf < -1 and pf > tf + 1.5
+            rows.append({"aspect": "Sentence endings", "you": f"pitch {pf:+.1f} st",
+                         "them": f"pitch {tf:+.1f} st", "gap": gap,
+                         "advice": ("Your endings stay up; theirs fall. Drop your voice on the final word so the "
+                                    "sentence sounds finished and certain." if gap else "Your endings fall like theirs."),
+                         "example": ""})
+    for r in rows:
+        r["gap"] = bool(r["gap"])
+    return rows
+
+
+def feedback_from_comparison(rows: list[dict], speech: str, subst: float, penalties: list[str]) -> tuple[str, str, str]:
+    """What went well / what to improve / next objective, written from the comparison rows."""
+    name = speech.split()[0]
+    good = [r for r in rows if not r["gap"]]
+    gaps = [r for r in rows if r["gap"]]
+    if subst < 0.5:
+        well = "Nothing to build on yet: this passage is too thin to compare with " + name + "."
+    elif good:
+        well = " ".join(f"**{r['aspect']}:** {r['advice']}" for r in good[:2])
+    else:
+        well = f"Nothing matches {name} yet; that is what the next passage is for."
+    improve_parts = [f"**Too thin to judge:** {'; '.join(penalties)}."] if penalties and subst < 0.5 else []
+    improve_parts += [f"**{r['aspect']}** (you {r['you']}, {name} {r['them']}): {r['advice']}" for r in gaps[:3]]
+    improve = "\n\n".join(improve_parts) or f"You are close to {name} on every measure; push for one memorable line."
+    if subst < 0.5:
+        nxt = ("Write about 30 words that make one claim about your topic, using a contrast "
+               "(“not X, but Y”) or a list of three.")
+    elif gaps:
+        g = gaps[0]
+        nxt = g["advice"] + (f" Model: {g['example']}" if g.get("example") else "")
+    else:
+        nxt = f"Keep {name}'s level and write the line you want quoted tomorrow."
+    return well, improve, nxt

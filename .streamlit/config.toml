@@ -1,0 +1,57 @@
+# Rehearsal Partner look: neutral grays with one red (#E81B23, you / actions) and one
+# blue (#083A90, the reference speech), and a serif for headings and the speech itself.
+# [theme.light] and [theme.dark] follow the viewer's system setting.
+
+[client]
+toolbarMode = "minimal"     # no Deploy button, no developer menu
+
+[server]
+runOnSave = true            # rerun automatically when a source file changes
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "sans-serif"          # Streamlit's built-in Source Sans
+headingFont = "Libre Baskerville:https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap"
+headingFontWeights = [700, 700, 700, 700, 600, 600]
+baseRadius = "0.4rem"
+buttonRadius = "0.4rem"
+showWidgetBorder = true
+chartCategoricalColors = ["#E81B23", "#083A90", "#6B7280", "#9CA3AF"]
+
+[theme.light]
+primaryColor = "#E81B23"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F4F6"
+textColor = "#111827"
+linkColor = "#083A90"
+borderColor = "#E5E7EB"
+redColor = "#E81B23"
+blueColor = "#083A90"
+chartCategoricalColors = ["#E81B23", "#083A90", "#6B7280", "#9CA3AF"]
+
+[theme.light.sidebar]
+primaryColor = "#E81B23"
+backgroundColor = "#F3F4F6"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#111827"
+borderColor = "#E5E7EB"
+
+[theme.dark]
+primaryColor = "#E81B23"
+backgroundColor = "#0F1115"
+secondaryBackgroundColor = "#1A1D23"
+textColor = "#F3F4F6"
+linkColor = "#7EA6EE"          # #083A90 is too dark to read on a dark page; a lighter tint of it
+borderColor = "#2B2F38"
+redColor = "#E81B23"
+blueColor = "#083A90"
+chartCategoricalColors = ["#E81B23", "#4F7FD6", "#9CA3AF", "#6B7280"]
+
+[theme.dark.sidebar]
+primaryColor = "#E81B23"
+backgroundColor = "#15181E"
+secondaryBackgroundColor = "#1A1D23"
+textColor = "#F3F4F6"
+borderColor = "#2B2F38"

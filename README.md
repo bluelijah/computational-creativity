@@ -59,7 +59,7 @@ writes a line.
    - **partner**: proposes contributions
    - **mirror**: only shows the analysis (the control condition for the study)
 2. Type a passage and click **Add passage**. Each sentence gets its emotion, intensity (0-3),
-   rhetorical devices and a 👏 if it invites applause.
+   rhetorical devices and "(applause line)" if it invites applause.
 3. The partner shows one idea at a time. You can **Accept** it (editing the proposed line first
    if you like), ask for **Another idea**, or **Reject** it. It shifts toward the kinds of idea
    you accept.

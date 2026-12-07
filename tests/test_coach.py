@@ -138,12 +138,35 @@ def test_score_passage_full(profile):
     assert sc.what_went_well
     assert sc.what_to_improve
     assert sc.next_objective
-    # overall should be a weighted combination
-    expected = round(
-        sc.speaking_delivery * C.WEIGHTS["speaking_performance"]
-        + sc.historical_authenticity * C.WEIGHTS["historical_authenticity"]
-        + sc.communication_effectiveness * C.WEIGHTS["communication_effectiveness"], 1)
-    assert sc.overall == pytest.approx(expected, abs=0.2)
+    # overall: weighted mean of the measured parts (weights rescaled to sum to 1), times substance
+    w = C.WEIGHTS
+    raw = ((sc.speaking_delivery * w["speaking_performance"]
+            + sc.historical_authenticity * w["historical_authenticity"]
+            + sc.communication_effectiveness * w["communication_effectiveness"])
+           / (w["speaking_performance"] + w["historical_authenticity"] + w["communication_effectiveness"]))
+    assert sc.overall == pytest.approx(raw * sc.substance, abs=0.2)
+
+
+def test_mic_check_scores_near_zero(profile):
+    """A greeting / mic check is not a speech passage and must not score like one."""
+    tags = [{"text": t, "devices": "NONE", "emotion": "NEUTRAL", "intensity": 0, "invites_applause": False}
+            for t in ["Hello?", "Hello.", "Transcribing."]]
+    sc = C.score_passage(tags, "Hello? Hello. Transcribing.", profile)
+    assert sc.overall < 8
+    assert sc.substance < 0.1
+    assert any("word" in p for p in sc.penalties)
+    assert sc.sound_like is None  # no audio, nothing to judge
+
+
+def test_substance_full_for_real_passage():
+    tags = [{"devices": "CONTRAST", "intensity": 2}, {"devices": "LIST_OF_THREE|PUNCHLINE", "intensity": 3}]
+    text = " ".join(["word"] * 40)
+    subst, reasons = C.substance(tags, text)
+    assert subst == pytest.approx(1.0) and not reasons
+
+
+def test_parse_json_reply_strips_code_fence():
+    assert C.parse_json_reply('```json\n{"clarity": 40}\n```') == {"clarity": 40}
 
 
 def test_score_passage_text_only(profile):
@@ -184,3 +207,26 @@ def test_mvp_metrics_list():
     assert len(C.MVP_METRICS) == 10
     assert "speaking_pace" in C.MVP_METRICS
     assert "historical_style" in C.MVP_METRICS
+
+
+def test_compare_with_reference_names_concrete_gaps():
+    import pandas as pd
+    ref = pd.DataFrame({
+        "text": ["I have a dream today.", "I have a dream that one day this nation will rise up.",
+                 "Let freedom ring.", "We cannot walk alone."],
+        "devices": ["ANAPHORA|PUNCHLINE", "ANAPHORA", "ANAPHORA", "NONE"],
+        "emotion": ["HOPE", "HOPE", "HOPE", "RESOLVE"], "intensity": [3, 3, 3, 2],
+        "addressee": ["WORLD", "WORLD", "WORLD", "WORLD"], "invites_applause": [True, True, False, False],
+        "reaction_after": ["applause", "", "", ""],
+        "pace_wps_last5s": [2.0] * 4, "pause_after_s": [1.5] * 4, "pitch_fall_st": [-3.0] * 4,
+    })
+    tags = [{"text": "Hello everyone and thank you for coming here today to listen to me.", "devices": "NONE",
+             "emotion": "NEUTRAL", "intensity": 0, "addressee": "NONE", "invites_applause": False}]
+    rows = C.compare_with_reference(tags, tags[0]["text"], ref, "King 1963")
+    by = {r["aspect"]: r for r in rows}
+    assert by["Emotional charge"]["gap"] and "hope" in by["Emotional charge"]["them"]
+    assert by["Rhetorical devices"]["gap"] and "anaphora" in by["Rhetorical devices"]["advice"].lower()
+    assert "I have a dream" in by["Rhetorical devices"]["example"]
+    assert by["Who you speak to"]["gap"]
+    well, improve, nxt = C.feedback_from_comparison(rows, "King 1963", 1.0, [])
+    assert "King" in improve and nxt
